@@ -76,11 +76,11 @@ export const services: Service[] = [
     calendar: true,
     image: '/img/reformer-studio.webp',
     gallery: [
-      { src: '/img/reformer/gruppe.webp', alt: 'Kleingruppe beim Reformer Pilates in der Reformbar', w: 1024, h: 688 },
-      { src: '/img/reformer/korrektur.webp', alt: 'Trainerin korrigiert die Haltung am Reformer', w: 880, h: 1168 },
-      { src: '/img/reformer/fuesse.webp', alt: 'Füße in Grip-Socken an der Fußstange des Reformers', w: 896, h: 1120 },
-      { src: '/img/reformer/federn.webp', alt: 'Federn am Reformer werden eingestellt', w: 896, h: 1120 },
-      { src: '/img/reformer/pause.webp', alt: 'Kundin macht nach der Einheit eine Trinkpause am Reformer', w: 880, h: 1168 },
+      { src: '/img/reformer/gruppe.webp', alt: 'Kleingruppe beim Reformer Pilates in der Reformbar', w: 1800, h: 1195 },
+      { src: '/img/reformer/korrektur.webp', alt: 'Trainerin korrigiert die Haltung am Reformer', w: 1440, h: 1800 },
+      { src: '/img/reformer/fuesse.webp', alt: 'Füße in Grip-Socken an der Fußstange des Reformers', w: 1440, h: 1800 },
+      { src: '/img/reformer/federn.webp', alt: 'Federn am Reformer werden eingestellt', w: 1440, h: 1800 },
+      { src: '/img/reformer/pause.webp', alt: 'Kundin macht nach der Einheit eine Trinkpause am Reformer', w: 1440, h: 1800 },
     ],
     seoTitle: 'Reformer Pilates Feldbach – Kleingruppen',
     seoDescription:
@@ -131,11 +131,11 @@ export const services: Service[] = [
     calendar: true,
     image: '/img/bodyforming/entspannt.webp',
     gallery: [
-      { src: '/img/bodyforming/beratung.webp', alt: 'Persönliches Erstgespräch mit Fragebogen in der Reformbar', w: 896, h: 1120 },
+      { src: '/img/bodyforming/beratung.webp', alt: 'Persönliches Erstgespräch mit Fragebogen in der Reformbar', w: 1440, h: 1800 },
       { src: '/img/bodyforming/messen.webp', alt: 'Messung des Bauchumfangs mit dem Maßband', w: 880, h: 1168 },
       { src: '/img/bodyforming/anlegen.webp', alt: 'Die Gurte mit Pads werden an der Zielzone angelegt', w: 880, h: 1168 },
       { src: '/img/bodyforming/gurte.webp', alt: 'Detail: Gurte mit Pads am Bauch', w: 1168, h: 880 },
-      { src: '/img/bodyforming/entspannt.webp', alt: 'Kundin liegt entspannt zugedeckt während der Bodyforming-Anwendung', w: 896, h: 1120 },
+      { src: '/img/bodyforming/entspannt.webp', alt: 'Kundin liegt entspannt zugedeckt während der Bodyforming-Anwendung', w: 1440, h: 1800 },
     ],
     seoTitle: 'Bodyforming Feldbach – Körperformung mit Plan',
     seoDescription:
@@ -164,10 +164,10 @@ export const services: Service[] = [
     calendar: false,
     image: '/img/beckenboden/stuhl-sitzen.webp',
     gallery: [
-      { src: '/img/beckenboden/stuhl.webp', alt: 'Der Beckenbodenstuhl in der Reformbar', w: 880, h: 1168 },
-      { src: '/img/beckenboden/beratung.webp', alt: 'Beratung am Beckenmodell: wo der Beckenboden sitzt', w: 1024, h: 688 },
-      { src: '/img/beckenboden/lachen.webp', alt: 'Kundin sitzt entspannt auf dem Beckenbodenstuhl', w: 752, h: 1344 },
-      { src: '/img/beckenboden/stuhl-sitzen.webp', alt: 'Training auf dem Beckenbodenstuhl in Alltagskleidung', w: 1024, h: 688 },
+      { src: '/img/beckenboden/stuhl.webp', alt: 'Der Beckenbodenstuhl in der Reformbar', w: 1344, h: 1800 },
+      { src: '/img/beckenboden/beratung.webp', alt: 'Beratung am Beckenmodell: wo der Beckenboden sitzt', w: 1800, h: 1195 },
+      { src: '/img/beckenboden/lachen.webp', alt: 'Kundin sitzt entspannt auf dem Beckenbodenstuhl', w: 1440, h: 1800 },
+      { src: '/img/beckenboden/stuhl-sitzen.webp', alt: 'Training auf dem Beckenbodenstuhl in Alltagskleidung', w: 1800, h: 1195 },
     ],
     seoTitle: 'Beckenbodentraining Feldbach – Kraft von innen',
     seoDescription:
