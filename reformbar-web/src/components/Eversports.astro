@@ -6,20 +6,39 @@ const { id = 'reformer-kurse', title = 'Reformer Pilates live buchen', lead = 'F
 ---
 <section class="section ev" id={id}>
   <div class="wrap">
-    <div class="ev-head">
-      <p class="eyebrow">Online-Buchung · Eversports</p>
-      <h2 class="display h2">{title}</h2>
-      <p class="lead">{lead}</p>
-    </div>
-    <div class="ev-box">
-      <div data-eversports-widget-id={site.eversportsWidgetId}></div>
-      <p class="ev-fallback">Der Kursplan lädt nicht? <a href={`tel:${site.phoneHref}`}>Ruf uns an: {site.phone}</a></p>
-    </div>
+    {site.bookingLive ? (
+      <>
+        <div class="ev-head">
+          <p class="eyebrow">Online-Buchung · Eversports</p>
+          <h2 class="display h2">{title}</h2>
+          <p class="lead">{lead}</p>
+        </div>
+        <div class="ev-box">
+          <div data-eversports-widget-id={site.eversportsWidgetId}></div>
+          <p class="ev-fallback">Der Kursplan lädt nicht? <a href={`tel:${site.phoneHref}`}>Ruf uns an: {site.phone}</a></p>
+        </div>
+      </>
+    ) : (
+      <div class="ev-soon">
+        <span class="ev-badge">Bald verfügbar</span>
+        <h2 class="display h2">Online-Buchung für Reformer Pilates</h2>
+        <p class="lead">Unser Kursplan mit Online-Buchung startet in Kürze. Bis dahin reservieren wir dir deinen Platz gerne persönlich – melde dich einfach bei uns.</p>
+        <div class="ev-actions">
+          <a class="btn" href={`tel:${site.phoneHref}`}>Anrufen: {site.phone} <span class="arr">→</span></a>
+          <a class="btn line" href={`https://wa.me/${site.whatsapp}?text=${encodeURIComponent('Hallo Reformbar-Team! Ich möchte einen Platz für Reformer Pilates reservieren.')}`} target="_blank" rel="noopener">WhatsApp</a>
+          <a class="btn line" href="/kontakt/">Kontaktformular</a>
+        </div>
+      </div>
+    )}
   </div>
 </section>
-<script type="module" src="https://widget-static.eversports.io/loader.js" async defer is:inline></script>
+{site.bookingLive && <script type="module" src="https://widget-static.eversports.io/loader.js" async defer is:inline></script>}
 
 <style>
+  .ev-soon { background: #fff; border-radius: 28px; padding: clamp(28px, 5vw, 64px); box-shadow: 0 40px 80px -60px rgba(16, 28, 133, 0.45); max-width: 980px; }
+  .ev-badge { display: inline-block; background: var(--blue); color: #fff; font-size: 12px; font-weight: 600; letter-spacing: 0.12em; text-transform: uppercase; padding: 8px 14px; border-radius: 99px; margin-bottom: 22px; }
+  .ev-soon .lead { color: #3d3a35; margin: 18px 0 30px; max-width: 640px; }
+  .ev-actions { display: flex; gap: 12px; flex-wrap: wrap; }
   .ev-head { max-width: 760px; margin-bottom: 32px; }
   .ev-head .eyebrow { color: var(--blue); margin-bottom: 14px; }
   .ev-head .lead { color: #3d3a35; margin-top: 16px; }
