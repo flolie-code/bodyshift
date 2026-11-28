@@ -88,6 +88,7 @@ const year = new Date().getFullYear();
   <body>
     <a class="skip" href="#inhalt">Zum Inhalt springen</a>
 
+    <a class="ob" href="/kontakt/"><span class="ob-dot" aria-hidden="true"></span><strong>Eröffnung am 15. Jänner 2027</strong><span class="ob-sep" aria-hidden="true">·</span><span class="ob-more">Pakete jetzt als Weihnachtsgeschenk sichern →</span></a>
     <header class="nav" data-nav>
       <a href="/" class="nav-logo" aria-label="Reformbar – Startseite"><Logo /></a>
       <nav class="nav-links" aria-label="Hauptnavigation">
@@ -99,7 +100,6 @@ const year = new Date().getFullYear();
         </div>
         <a href="/das-sind-wir/">Das sind wir</a>
         <a href="/shop/">Shop</a>
-        <a href="/#stimmen">Stimmen</a>
         <a href="/kontakt/">Kontakt</a>
       </nav>
       <a href="/buchen/" class="btn sm nav-cta">Termin buchen</a>
@@ -141,13 +141,13 @@ const year = new Date().getFullYear();
             <div>
               <p class="eyebrow">Kontakt</p>
               <span>Reformbar<br />{site.street}<br />{site.zip} {site.city}</span>
-              <a href={`tel:${site.phoneHref}`}>{site.phone}</a>
+              <a href={`tel:${site.phoneHref}`}>Studio Feldbach: {site.phone}</a>
               <a href={`tel:${site.centralPhoneHref}`}>Zentrale: {site.centralPhone}</a>
               <a href={`mailto:${site.email}`}>{site.email}</a>
             </div>
           </div>
         </div>
-        <p class="f-area">Boutique Studio für Reformer Pilates, Bodyforming, Yoga, Matten-Pilates, Beckenbodentraining und Personal Training – für Feldbach, Fehring, Bad Gleichenberg, Riegersburg, Kirchberg an der Raab, Paldau, Gnas und die ganze Südoststeiermark.</p>
+        <p class="f-area">Dein Studio für Reformer Pilates, Matten-Pilates, Bodyforming und Beckenbodentraining in Feldbach – für die ganze Südoststeiermark.</p>
         <div class="f-bottom">
           <span>© {year} {site.company.name}</span>
           <span class="f-legal">
@@ -242,14 +242,22 @@ const year = new Date().getFullYear();
 </html>
 
 <style is:global>
+  :root { --ob: 40px; }
+  body { padding-top: var(--ob); }
+  .ob { position: fixed; top: 0; left: 0; right: 0; height: var(--ob); z-index: 120; display: flex; align-items: center; justify-content: center; gap: 10px; padding: 0 var(--pad); background: var(--blue); color: #fff; font-size: 16.5px; letter-spacing: 0.01em; white-space: nowrap; overflow: hidden; }
+  .ob strong { font-family: var(--display); font-weight: 800; letter-spacing: -0.01em; }
+  .ob-more { opacity: 0.9; text-decoration: underline; text-underline-offset: 3px; text-decoration-color: rgba(255,255,255,.45); }
+  .ob-dot { width: 8px; height: 8px; border-radius: 50%; background: var(--champ); flex: none; animation: obPulse 2s infinite; }
+  @keyframes obPulse { 0%, 100% { box-shadow: 0 0 0 0 rgba(248,225,197,.7); } 50% { box-shadow: 0 0 0 6px rgba(248,225,197,0); } }
+  @media (max-width: 700px) { .ob { font-size: 15px; } .ob-sep, .ob-more { display: none; } }
   .nav {
-    position: fixed; inset: 0 0 auto 0; z-index: 100;
+    position: fixed; inset: var(--ob) 0 auto 0; z-index: 100;
     display: flex; align-items: center; justify-content: space-between; gap: 24px;
     padding: 22px var(--pad); color: #fff;
     transition: transform 0.5s var(--ease), background 0.3s, color 0.3s, padding 0.3s, box-shadow 0.3s;
   }
   .nav.solid { background: rgba(244, 239, 231, 0.9); backdrop-filter: blur(16px); -webkit-backdrop-filter: blur(16px); color: var(--ink); padding-block: 12px; box-shadow: 0 1px 0 rgba(22, 23, 28, 0.08); }
-  .nav.away { transform: translateY(-100%); }
+  .nav.away { transform: translateY(calc(-100% - var(--ob))); }
   .menu-open .nav { transform: none; background: transparent; color: #fff; box-shadow: none; backdrop-filter: none; }
   .nav-logo { display: block; --logo-accent: var(--champ); }
   .nav-logo .logo-svg { height: 34px; width: auto; display: block; }

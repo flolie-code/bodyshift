@@ -1,6 +1,7 @@
 ---
 import Bar from '../components/Bar.astro';
 import Eversports from '../components/Eversports.astro';
+import Reviews from '../components/Reviews.astro';
 import Base from '../layouts/Base.astro';
 import { services, site } from '../data/site';
 export function getStaticPaths() {
@@ -73,6 +74,8 @@ const schema = [
       </div>
     </section>
   )}
+
+  {s.slug === 'bodyforming' && <Reviews />}
 
   <section class="for">
     <div class="wrap for-in">

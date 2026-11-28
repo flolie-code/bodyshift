@@ -3,7 +3,7 @@
 export const site = {
   name: 'Reformbar',
   url: 'https://reformbar.at',
-  tagline: 'Boutique Studio für Reformer Pilates, Bodyforming & Yoga in Feldbach',
+  tagline: 'Dein Studio in Feldbach für Reformer Pilates, Matten-Pilates, Bodyforming & Beckenbodentraining',
   city: 'Feldbach',
   region: 'Steiermark',
   street: 'Ungarstraße 2–4',
@@ -16,7 +16,7 @@ export const site = {
   // Online-Buchung über Eversports: auf true stellen, sobald die Kurse freigegeben sind
   bookingLive: false,
   eversportsWidgetId: '203d1836-1d13-41e2-9a66-fad7f5098ab5',
-  whatsapp: '436763073860',
+  whatsapp: '436763806222', // WhatsApp immer über die Zentrale
   email: 'studio@reformbar.at',
   hours: 'Termine nach Vereinbarung',
   opening: 'Eröffnung: Freitag, 15. Jänner 2027, 18 Uhr',
@@ -192,7 +192,7 @@ export const services: Service[] = [
     ],
     calendar: false,
     image: '/img/yoga-flow.webp',
-    seoTitle: 'Yoga Feldbach – ruhige Flows im Boutique Studio',
+    seoTitle: 'Yoga Feldbach – ruhige Flows in der Reformbar',
     seoDescription:
       'Yoga in Feldbach: fließende Einheiten für Beweglichkeit, Atem und Ruhe – in kleinen Gruppen in der Reformbar. Jetzt Platz anfragen.',
   },
@@ -249,6 +249,5 @@ export const products: Product[] = [
   { slug: 'trinkflasche', name: 'Trinkflasche', category: 'Reformbar Essentials', text: 'Isolierte Trinkflasche in Weiß mit königsblauem Reformbar-Logo – hält kalt und warm.', image: '/img/shop/trinkflasche.webp', price: '29,90 €', status: 'bald' },
   { slug: 'handtuch', name: 'Handtuch', category: 'Reformbar Essentials', text: 'Weiches Sporthandtuch in Königsblau – perfekt für jede Einheit.', image: '/img/shop/handtuch.webp', price: 'Preis folgt', status: 'bald' },
   { slug: 'tasche', name: 'Leinentasche', category: 'Reformbar Essentials', text: 'Naturfarbene Baumwolltasche mit „Alles ist reformbar“-Print – für Matte, Flasche und alles, was du mitnimmst.', image: '/img/shop/tasche.webp', price: '4,90 €', status: 'bald' },
-  { slug: 'trainingszubehoer', name: 'Ball & Band', category: 'Training zuhause', text: 'Pilates-Ball und Widerstandsband – kleine Helfer für dein Training zuhause.', image: '/img/shop/ball-band.webp', price: 'Preis folgt', status: 'bald' },
   { slug: 'gutschein', name: 'Gutschein', category: 'Geschenke', text: 'Einheiten oder Wertgutschein zum Verschenken – liebevoll verpackt.', image: '/img/shop/gutschein.webp', price: 'Wert frei wählbar', status: 'verfuegbar' },
 ];
