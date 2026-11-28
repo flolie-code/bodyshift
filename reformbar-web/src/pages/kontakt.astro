@@ -73,7 +73,7 @@ const formEndpoint = `https://formsubmit.co/ajax/${site.email}`;
       </div>
     </div>
   </section>
-  <script type="application/json" id="kf-cfg" set:html={JSON.stringify({ url: formEndpoint, phone: site.phone })} />
+  <script type="application/json" id="kf-cfg" set:html={JSON.stringify({ url: formEndpoint, phone: site.phone, mail: site.email })} />
 </Base>
 
 <script>
@@ -101,7 +101,10 @@ const formEndpoint = `https://formsubmit.co/ajax/${site.email}`;
       form.reset();
       show('Danke! Deine Anfrage ist bei uns angekommen – wir melden uns bald bei dir.', true);
     } catch {
-      show(`Das hat leider nicht geklappt. Bitte versuch es nochmal oder ruf uns direkt an: ${cfg.phone}.`, false);
+      // Ausfallsicherung: Nachricht als fertige E-Mail im Mailprogramm öffnen
+      const body = ['Name: ' + data.Name, 'Telefon: ' + (data.Telefon || '–'), 'E-Mail: ' + data['E-Mail'], 'Interesse: ' + (data.Bereich || '–'), '', data.Nachricht].join('\n');
+      window.location.href = `mailto:${cfg.mail}?subject=${encodeURIComponent(data._subject)}&body=${encodeURIComponent(body)}`;
+      show(`Wir haben dein Mailprogramm mit deiner Anfrage geöffnet – bitte dort nur noch auf „Senden“ tippen. Oder ruf uns direkt an: ${cfg.phone}.`, false);
     } finally {
       btn.disabled = false; btn.innerHTML = 'Anfrage senden <span class="arr">→</span>';
     }

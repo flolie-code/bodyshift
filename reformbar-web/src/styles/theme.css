@@ -1,0 +1,37 @@
+/* ===== Creme-Design: helle Flächen, Königsblau nur als Akzent (Überschriften, Buttons, Logo) ===== */
+:root { --S1: #F4EFE7; --S2: #FBF8F3; --H: #1A2DB8; --T: #3d3a35; }
+
+/* Flächen, die vorher blau waren */
+.hero, .page-hero, .rev, .for, .vals, .bk-side, .menu, .note, .card.blue, .kt-card.blue { background: var(--S1) !important; color: var(--T) !important; }
+.rev, .vals { background: var(--S2) !important; }
+.for { background: #EDE4D6 !important; }
+
+/* Überschriften blau, Fließtext warmgrau */
+.hero-h, .page-hero h1, .rev h2, .for h2, .vals h2, .rev-title, .bk-side h2, .note h2, .card.blue h3, .kt-card.blue strong { color: var(--H) !important; }
+.hero-sub p, .page-hero .eyebrow, .page-hero .crumb, .page-hero .crumb a, .page-hero p, .for li, .vals p, .vals h3, .rev p, .bk-side, .bk-side dt, .bk-side dd, .bk-side .fld, .bk-side .bk-note, .bk-side .bk-note a, .note p, .card.blue p, .card.blue .eyebrow, .kt-card.blue .eyebrow, .kt-card.blue .arr { color: var(--T) !important; }
+.bk-side .fld input, .bk-side .fld textarea { background: #fff !important; color: var(--ink) !important; border-color: rgba(22,23,28,.14) !important; }
+
+/* "bar"-Schriftzug und Kontur-Wörter in Blau */
+.hero .bar-svg, .hero-h .bar-svg, .page-hero .ib, .rev .ib, .for .ib, .vals .ib, .card.blue .ib { color: var(--blue) !important; }
+.page-hero .ol, .for .ol { --ol-bg: var(--S1); color: var(--blue); }
+.for .ol { --ol-bg: #EDE4D6; }
+.rev .ol, .vals .ol { --ol-bg: var(--S2); color: var(--blue); }
+
+/* Buttons: weiße Buttons werden blau, helle Outline-Buttons dunkel */
+.btn.white { background: var(--blue) !important; color: #fff !important; }
+.btn.line-w { color: var(--ink) !important; box-shadow: inset 0 0 0 1.5px rgba(22,23,28,.3) !important; }
+
+/* Navigation auf hellem Grund */
+.nav { color: var(--ink) !important; }
+.nav-logo { --logo-accent: var(--blue) !important; color: var(--blue) !important; }
+.nav-cta { background: var(--blue) !important; color: #fff !important; }
+.menu, .menu a, .menu-open .nav { color: var(--ink) !important; }
+.menu a:hover { color: var(--blue) !important; }
+.menu-open .nav .nav-logo { --logo-accent: var(--blue) !important; }
+.burger span, .menu-btn span { background: var(--ink) !important; }
+
+/* Kleinigkeiten */
+.for li::before { color: var(--blue) !important; border-color: var(--blue) !important; }
+.rev-card { box-shadow: 0 30px 60px -40px rgba(22,23,28,.22) !important; }
+.progress { background: var(--blue) !important; }
+.hero .badge { background: var(--blue) !important; }

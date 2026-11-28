@@ -85,6 +85,29 @@ export const services: Service[] = [
       'Reformer Pilates in Feldbach: Ganzkörpertraining in kleinen Gruppen, persönlich angeleitet. Jetzt Wunschtermin im Kalender der Reformbar anfragen.',
   },
   {
+    slug: 'matten-pilates',
+    name: 'Matten-Pilates',
+    short: 'Die Basis: tiefe Mitte, starke Haltung, bewusste Bewegung.',
+    claim: 'Die Basis für alles.',
+    intro:
+      'Matten-Pilates ist die Grundlage der Pilates-Methode: Du trainierst mit dem eigenen Körpergewicht, stärkst deine tiefe Rumpfmuskulatur und lernst, dich präzise und bewusst zu bewegen. Ideal als Einstieg – und als Ergänzung zum Reformer.',
+    benefits: [
+      { title: 'Starke Mitte', text: 'Gezieltes Training für Bauch, Rücken und Beckenboden.' },
+      { title: 'Bessere Haltung', text: 'Du richtest dich auf – im Training und im Alltag.' },
+      { title: 'Überall anwendbar', text: 'Was du auf der Matte lernst, nimmst du mit nach Hause.' },
+    ],
+    forWhom: ['Du möchtest Pilates von Grund auf lernen', 'Du willst deinen Rücken stärken', 'Du suchst die perfekte Ergänzung zum Reformer'],
+    faq: [
+      { q: 'Was ist der Unterschied zu Reformer Pilates?', a: 'Auf der Matte arbeitest du mit dem eigenen Körpergewicht, am Reformer zusätzlich mit Federwiderstand. Beide Formen ergänzen sich ideal.' },
+      { q: 'Ist Matten-Pilates anstrengend?', a: 'Es ist fordernd, aber kontrolliert. Du bestimmst die Intensität über die Übungsvariante.' },
+    ],
+    calendar: false,
+    image: '/img/matten-pilates.webp',
+    seoTitle: 'Matten-Pilates Feldbach – starke Mitte',
+    seoDescription:
+      'Matten-Pilates in Feldbach: Training für tiefe Rumpfmuskulatur und aufrechte Haltung in der Reformbar. Jetzt Platz anfragen.',
+  },
+  {
     slug: 'bodyforming',
     name: 'Bodyforming',
     short: 'Unser neues Konzept für gezielte Körperformung – individuell auf dich abgestimmt.',
@@ -117,52 +140,6 @@ export const services: Service[] = [
       'Bodyforming in Feldbach: das neue Konzept der Reformbar für gezielte Körperformung – persönlich betreut und individuell abgestimmt. Jetzt Termin anfragen.',
   },
   {
-    slug: 'yoga',
-    name: 'Yoga',
-    short: 'Ruhige Flows für Beweglichkeit, Atem und einen klaren Kopf.',
-    claim: 'Ankommen. Durchatmen.',
-    intro:
-      'Unsere Yoga-Einheiten verbinden fließende Bewegung mit bewusster Atmung. Du wirst beweglicher, baust Spannung ab und nimmst dir Zeit, die nur dir gehört – in einem Raum, der Ruhe ausstrahlt.',
-    benefits: [
-      { title: 'Mehr Beweglichkeit', text: 'Sanfte Dehnung und Mobilisation für den ganzen Körper.' },
-      { title: 'Weniger Stress', text: 'Atem und Bewegung bringen dein Nervensystem zur Ruhe.' },
-      { title: 'Achtsame Anleitung', text: 'Wir bieten Varianten an – du entscheidest, wie weit du gehst.' },
-    ],
-    forWhom: ['Du suchst einen Ausgleich zum Alltag', 'Du möchtest beweglicher werden', 'Du willst Yoga in kleiner Runde statt im vollen Kursraum'],
-    faq: [
-      { q: 'Ist Yoga auch für Anfänger:innen geeignet?', a: 'Ja. Wir zeigen jede Haltung in mehreren Varianten, sodass du in deinem Tempo üben kannst.' },
-      { q: 'Muss ich eine eigene Matte mitbringen?', a: 'Nein, Matten und Hilfsmittel stehen im Studio bereit.' },
-    ],
-    calendar: false,
-    image: '/img/yoga-flow.webp',
-    seoTitle: 'Yoga Feldbach – ruhige Flows im Boutique Studio',
-    seoDescription:
-      'Yoga in Feldbach: fließende Einheiten für Beweglichkeit, Atem und Ruhe – in kleinen Gruppen in der Reformbar. Jetzt Platz anfragen.',
-  },
-  {
-    slug: 'matten-pilates',
-    name: 'Matten-Pilates',
-    short: 'Die Basis: tiefe Mitte, starke Haltung, bewusste Bewegung.',
-    claim: 'Die Basis für alles.',
-    intro:
-      'Matten-Pilates ist die Grundlage der Pilates-Methode: Du trainierst mit dem eigenen Körpergewicht, stärkst deine tiefe Rumpfmuskulatur und lernst, dich präzise und bewusst zu bewegen. Ideal als Einstieg – und als Ergänzung zum Reformer.',
-    benefits: [
-      { title: 'Starke Mitte', text: 'Gezieltes Training für Bauch, Rücken und Beckenboden.' },
-      { title: 'Bessere Haltung', text: 'Du richtest dich auf – im Training und im Alltag.' },
-      { title: 'Überall anwendbar', text: 'Was du auf der Matte lernst, nimmst du mit nach Hause.' },
-    ],
-    forWhom: ['Du möchtest Pilates von Grund auf lernen', 'Du willst deinen Rücken stärken', 'Du suchst die perfekte Ergänzung zum Reformer'],
-    faq: [
-      { q: 'Was ist der Unterschied zu Reformer Pilates?', a: 'Auf der Matte arbeitest du mit dem eigenen Körpergewicht, am Reformer zusätzlich mit Federwiderstand. Beide Formen ergänzen sich ideal.' },
-      { q: 'Ist Matten-Pilates anstrengend?', a: 'Es ist fordernd, aber kontrolliert. Du bestimmst die Intensität über die Übungsvariante.' },
-    ],
-    calendar: false,
-    image: '/img/matten-pilates.webp',
-    seoTitle: 'Matten-Pilates Feldbach – starke Mitte',
-    seoDescription:
-      'Matten-Pilates in Feldbach: Training für tiefe Rumpfmuskulatur und aufrechte Haltung in der Reformbar. Jetzt Platz anfragen.',
-  },
-  {
     slug: 'beckenbodentraining',
     name: 'Beckenbodentraining',
     short: 'Sanft und wirksam – Stabilität von innen heraus.',
@@ -193,6 +170,29 @@ export const services: Service[] = [
     seoTitle: 'Beckenbodentraining Feldbach – Kraft von innen',
     seoDescription:
       'Beckenbodentraining in Feldbach: sanfter, gezielter Aufbau der Körpermitte in der Reformbar – diskret und persönlich. Jetzt Termin anfragen.',
+  },
+  {
+    slug: 'yoga',
+    name: 'Yoga',
+    short: 'Ruhige Flows für Beweglichkeit, Atem und einen klaren Kopf.',
+    claim: 'Ankommen. Durchatmen.',
+    intro:
+      'Unsere Yoga-Einheiten verbinden fließende Bewegung mit bewusster Atmung. Du wirst beweglicher, baust Spannung ab und nimmst dir Zeit, die nur dir gehört – in einem Raum, der Ruhe ausstrahlt.',
+    benefits: [
+      { title: 'Mehr Beweglichkeit', text: 'Sanfte Dehnung und Mobilisation für den ganzen Körper.' },
+      { title: 'Weniger Stress', text: 'Atem und Bewegung bringen dein Nervensystem zur Ruhe.' },
+      { title: 'Achtsame Anleitung', text: 'Wir bieten Varianten an – du entscheidest, wie weit du gehst.' },
+    ],
+    forWhom: ['Du suchst einen Ausgleich zum Alltag', 'Du möchtest beweglicher werden', 'Du willst Yoga in kleiner Runde statt im vollen Kursraum'],
+    faq: [
+      { q: 'Ist Yoga auch für Anfänger:innen geeignet?', a: 'Ja. Wir zeigen jede Haltung in mehreren Varianten, sodass du in deinem Tempo üben kannst.' },
+      { q: 'Muss ich eine eigene Matte mitbringen?', a: 'Nein, Matten und Hilfsmittel stehen im Studio bereit.' },
+    ],
+    calendar: false,
+    image: '/img/yoga-flow.webp',
+    seoTitle: 'Yoga Feldbach – ruhige Flows im Boutique Studio',
+    seoDescription:
+      'Yoga in Feldbach: fließende Einheiten für Beweglichkeit, Atem und Ruhe – in kleinen Gruppen in der Reformbar. Jetzt Platz anfragen.',
   },
   {
     slug: 'personal-coaching',
