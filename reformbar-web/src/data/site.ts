@@ -74,7 +74,7 @@ export const services: Service[] = [
       { q: 'Wie buche ich eine Reformer-Einheit?', a: 'Wähle im Kalender deinen Wunschtag und schick uns deine Anfrage – wir bestätigen deinen Platz persönlich.' },
     ],
     calendar: true,
-    image: '/img/reformer-klasse.webp',
+    image: '/img/reformer-studio.webp',
     gallery: [
       { src: '/img/reformer/gruppe.webp', alt: 'Kleingruppe beim Reformer Pilates in der Reformbar', w: 1024, h: 688 },
       { src: '/img/reformer/korrektur.webp', alt: 'Trainerin korrigiert die Haltung am Reformer', w: 880, h: 1168 },
