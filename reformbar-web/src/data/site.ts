@@ -8,7 +8,7 @@ export const site = {
   region: 'Steiermark',
   street: 'Ungarstraße 2–4',
   zip: '8330',
-  // Hauptnummer = Studio direkt; Zentrale (Body Shift) als Zusatz
+  // Hauptnummer = Studio direkt; Zentrale als Zusatz
   phone: '0676 6784 373',
   phoneHref: '+436766784373',
   centralPhone: '0676 380 62 22',

@@ -54,7 +54,7 @@ const formEndpoint = `https://formsubmit.co/ajax/${site.email}`;
         <a class="kt-card sand" href={`mailto:${site.email}`} data-reveal data-tilt style="--d:.14s">
           <span class="eyebrow">E-Mail</span><strong class="display">{site.email}</strong><span class="arr">→</span>
         </a>
-        <p class="central">Zentrale (Body Shift): <a href={`tel:${site.centralPhoneHref}`}>{site.centralPhone}</a></p>
+        <p class="central">Zentrale: <a href={`tel:${site.centralPhoneHref}`}>{site.centralPhone}</a></p>
       </aside>
     </div>
 
@@ -68,8 +68,8 @@ const formEndpoint = `https://formsubmit.co/ajax/${site.email}`;
         <p>{site.hours}.<br />Am schnellsten geht es über den <a href="/buchen/">Buchungskalender</a>.</p>
       </div>
       <div data-reveal>
-        <h2 class="display">Betreiber</h2>
-        <p>{site.company.name}<br />{site.company.street}, {site.company.zip} {site.company.city}<br /><a href="/impressum/">Impressum</a></p>
+        <h2 class="display">Rechtliches</h2>
+        <p><a href="/impressum/">Impressum</a><br /><a href="/datenschutz/">Datenschutz</a><br /><a href="/agb/">AGB</a></p>
       </div>
     </div>
   </section>
