@@ -28,7 +28,7 @@ const cfg = { url: `https://formsubmit.co/ajax/${site.email}`, wa: site.whatsapp
         <p class="eyebrow" style="margin-bottom:22px">Geschenke &amp; Gutscheine</p>
         <h1 class="display">Dein perfektes<br />Weihnachts&shy;geschenk.</h1>
         <p class="lead gh-lead">Schenk Zeit für sich, Bewegung, die guttut, und einen Ort zum Wohlfühlen. Stell deinen individuellen Gutschein und deine persönliche Geschenkbox zusammen – wir packen sie liebevoll für dich.</p>
-        <p class="gh-offer"><strong>Eröffnungsangebot bis Weihnachten:</strong> Ab 3 Produkten schenken wir dir <strong>20 %</strong> – und die Leinentasche gibt’s gratis dazu.</p>
+        <p class="gh-offer"><strong>Eröffnungsangebot bis Weihnachten:</strong> Ab 3 Produkten schenken wir dir <strong>20 % auf den gesamten Merch</strong> in deiner Box (ausgenommen Wertgutschein) – und die Leinentasche gibt’s gratis dazu.</p>
         <a href="#zusammenstellen" class="btn">Geschenk zusammenstellen <span class="arr">→</span></a>
       </div>
       <figure class="gh-pic"><img src="/img/geschenkbox.webp" alt="Reformbar Geschenkbox mit Gutschein, Trinkflasche, Grip-Socken und Leinentasche" width="1800" height="1344" fetchpriority="high" /><figcaption class="gh-badge">−20 %<small>ab 3 Produkten</small></figcaption></figure>
@@ -39,7 +39,7 @@ const cfg = { url: `https://formsubmit.co/ajax/${site.email}`, wa: site.whatsapp
     <div class="wrap gh-why-in">
       <div data-reveal><span class="display">01</span><h3>Gutschein wählen</h3><p>Ein Wertgutschein oder Einheiten für Reformer Pilates, Matten-Pilates, Bodyforming oder Beckenbodentraining.</p></div>
       <div data-reveal style="--d:.08s"><span class="display">02</span><h3>Extras dazupacken</h3><p>Yogamatte, Yoga-Block, Trinkflasche oder Reformer-Pilates-Socken – ganz nach Geschmack.</p></div>
-      <div data-reveal style="--d:.16s"><span class="display">03</span><h3>20 % + Geschenk</h3><p>Ab 3 Produkten <strong>20 % Eröffnungsrabatt</strong> – und jede Geschenkbox kommt mit der Reformbar-Leinentasche, <strong>gratis von uns</strong>.</p></div>
+      <div data-reveal style="--d:.16s"><span class="display">03</span><h3>20 % + Geschenk</h3><p>Ab 3 Produkten <strong>20 % Eröffnungsrabatt auf den Merch</strong> – und jede Geschenkbox kommt mit der Reformbar-Leinentasche, <strong>gratis von uns</strong>.</p></div>
     </div>
   </section>
 
@@ -85,7 +85,7 @@ const cfg = { url: `https://formsubmit.co/ajax/${site.email}`, wa: site.whatsapp
           <h3 class="display">Deine Geschenkbox</h3>
           <ul class="gh-sum" data-sum></ul>
           <p class="gh-promo" data-promo>Noch <span data-need>2</span> Produkt(e) bis zu 20 % Eröffnungsrabatt</p>
-          <p class="gh-total">Extras gesamt: <s data-old hidden></s> <strong data-total>0,00 €</strong><small>zzgl. Gutscheinwert · Gutschein zählt als Produkt</small></p>
+          <p class="gh-total">Extras gesamt: <s data-old hidden></s> <strong data-total>0,00 €</strong><small>20 % gelten auf den Merch, nicht auf den Wertgutschein · Gutschein zählt als Produkt</small></p>
           <label class="fld">Dein Name *<input type="text" name="name" autocomplete="name" required /></label>
           <label class="fld">Telefon<input type="tel" name="tel" autocomplete="tel" /></label>
           <label class="fld">E-Mail *<input type="email" name="email" autocomplete="email" required /></label>
@@ -132,7 +132,7 @@ const cfg = { url: `https://formsubmit.co/ajax/${site.email}`, wa: site.whatsapp
       `Gutschein: ${s.g}${s.wert ? ' – ' + s.wert : ''}`,
       `Extras: ${s.extras.length ? s.extras.map((e) => e.value).join(', ') : 'keine'}`,
       'Leinentasche: gratis dabei',
-      s.promo ? `Eröffnungsangebot: 20 % ab 3 Produkten (${s.count} Produkte)` : '',
+      s.promo ? `Eröffnungsangebot: 20 % auf den Merch ab 3 Produkten (${s.count} Produkte, nicht auf den Wertgutschein)` : '',
       `Extras gesamt: ${fmt(s.sumX)}${s.promo ? ' statt ' + fmt(s.raw) : ''} (zzgl. Gutscheinwert)`,
       '',
       `Name: ${val('name')}`, `Telefon: ${val('tel') || '–'}`, `E-Mail: ${val('email')}`,
@@ -149,7 +149,7 @@ const cfg = { url: `https://formsubmit.co/ajax/${site.email}`, wa: site.whatsapp
     total.textContent = fmt(s.sumX);
     const old = form.querySelector<HTMLElement>('[data-old]')!; old.hidden = !s.promo || !s.raw; old.textContent = fmt(s.raw);
     const pr = form.querySelector<HTMLElement>('[data-promo]')!;
-    if (s.promo) { pr.textContent = '🎁 20 % Eröffnungsrabatt aktiv – inkl. gratis Leinentasche'; pr.classList.add('on'); }
+    if (s.promo) { pr.textContent = '🎁 20 % auf den Merch aktiv – inkl. gratis Leinentasche'; pr.classList.add('on'); }
     else { pr.innerHTML = `Noch <strong>${3 - s.count}</strong> Produkt(e) bis zu 20 % Eröffnungsrabatt`; pr.classList.remove('on'); }
   };
   form.addEventListener('change', render);
