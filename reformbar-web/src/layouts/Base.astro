@@ -88,7 +88,7 @@ const year = new Date().getFullYear();
   <body>
     <a class="skip" href="#inhalt">Zum Inhalt springen</a>
 
-    <a class="ob" href="/kontakt/"><span class="ob-dot" aria-hidden="true"></span><strong>Eröffnung am 15. Jänner 2027</strong><span class="ob-sep" aria-hidden="true">·</span><span class="ob-more">Pakete jetzt als Weihnachtsgeschenk sichern →</span></a>
+    <a class="ob" href="/geschenke/"><span class="ob-dot" aria-hidden="true"></span><strong>Eröffnung am 15. Jänner 2027</strong><span class="ob-sep" aria-hidden="true">·</span><span class="ob-more">Pakete jetzt als Weihnachtsgeschenk sichern →</span></a>
     <header class="nav" data-nav>
       <a href="/" class="nav-logo" aria-label="Reformbar – Startseite"><Logo /></a>
       <nav class="nav-links" aria-label="Hauptnavigation">
@@ -100,6 +100,7 @@ const year = new Date().getFullYear();
         </div>
         <a href="/das-sind-wir/">Das sind wir</a>
         <a href="/shop/">Shop</a>
+        <a href="/geschenke/">Geschenke</a>
         <a href="/kontakt/">Kontakt</a>
       </nav>
       <a href="/buchen/" class="btn sm nav-cta">Termin buchen</a>
@@ -111,7 +112,8 @@ const year = new Date().getFullYear();
         {services.map((s, i) => <a href={`/${s.slug}/`} style={`--i:${i}`}>{s.name}</a>)}
         <a href="/das-sind-wir/" style="--i:6">Das sind wir</a>
         <a href="/shop/" style="--i:7">Shop</a>
-        <a href="/kontakt/" style="--i:8">Kontakt</a>
+        <a href="/geschenke/" style="--i:8">Geschenke</a>
+        <a href="/kontakt/" style="--i:9">Kontakt</a>
       </nav>
       <a href="/buchen/" class="btn white" style="--i:8">Termin buchen <span class="arr">→</span></a>
     </div>
@@ -135,6 +137,7 @@ const year = new Date().getFullYear();
               <p class="eyebrow">Studio</p>
               <a href="/das-sind-wir/">Das sind wir</a>
               <a href="/shop/">Shop</a>
+              <a href="/geschenke/">Geschenke</a>
               <a href="/buchen/">Termin buchen</a>
               <a href="/kontakt/">Kontakt</a>
             </div>
