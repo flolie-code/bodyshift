@@ -20,7 +20,7 @@ const cfg = { url: `https://formsubmit.co/ajax/${site.email}`, wa: site.whatsapp
 ---
 <Base
   title="Geschenke & Gutscheine – Reformbar Feldbach"
-  description="Das perfekte Weihnachtsgeschenk aus Feldbach: Stell deinen individuellen Reformbar-Gutschein und deine Geschenkbox mit Yogamatte, Yoga-Block, Trinkflasche oder Grip-Socken zusammen. Jutebeutel gratis."
+  description="Das perfekte Weihnachtsgeschenk aus Feldbach: Stell deinen individuellen Reformbar-Gutschein und deine Geschenkbox mit Yogamatte, Yoga-Block, Trinkflasche oder Grip-Socken zusammen. Eröffnungsangebot: ab 3 Produkten 20 %, Leinentasche gratis."
 >
   <section class="page-hero gh-hero">
     <div class="wrap gh-hero-in">
@@ -28,9 +28,10 @@ const cfg = { url: `https://formsubmit.co/ajax/${site.email}`, wa: site.whatsapp
         <p class="eyebrow" style="margin-bottom:22px">Geschenke &amp; Gutscheine</p>
         <h1 class="display">Dein perfektes<br />Weihnachts&shy;geschenk.</h1>
         <p class="lead gh-lead">Schenk Zeit für sich, Bewegung, die guttut, und einen Ort zum Wohlfühlen. Stell deinen individuellen Gutschein und deine persönliche Geschenkbox zusammen – wir packen sie liebevoll für dich.</p>
+        <p class="gh-offer"><strong>Eröffnungsangebot bis Weihnachten:</strong> Ab 3 Produkten schenken wir dir <strong>20 %</strong> – und die Leinentasche gibt’s gratis dazu.</p>
         <a href="#zusammenstellen" class="btn">Geschenk zusammenstellen <span class="arr">→</span></a>
       </div>
-      <figure class="gh-pic"><img src="/img/shop/gutschein.webp" alt="Reformbar Geschenkgutschein zum Ausfüllen" width="900" height="900" fetchpriority="high" /></figure>
+      <figure class="gh-pic"><img src="/img/geschenkbox.webp" alt="Reformbar Geschenkbox mit Gutschein, Trinkflasche, Grip-Socken und Leinentasche" width="1800" height="1344" fetchpriority="high" /><figcaption class="gh-badge">−20 %<small>ab 3 Produkten</small></figcaption></figure>
     </div>
   </section>
 
@@ -38,7 +39,7 @@ const cfg = { url: `https://formsubmit.co/ajax/${site.email}`, wa: site.whatsapp
     <div class="wrap gh-why-in">
       <div data-reveal><span class="display">01</span><h3>Gutschein wählen</h3><p>Ein Wertgutschein oder Einheiten für Reformer Pilates, Matten-Pilates, Bodyforming oder Beckenbodentraining.</p></div>
       <div data-reveal style="--d:.08s"><span class="display">02</span><h3>Extras dazupacken</h3><p>Yogamatte, Yoga-Block, Trinkflasche oder Reformer-Pilates-Socken – ganz nach Geschmack.</p></div>
-      <div data-reveal style="--d:.16s"><span class="display">03</span><h3>Geschenkt dazu</h3><p>Jede Geschenkbox kommt im Reformbar-Jutebeutel – <strong>gratis von uns</strong>.</p></div>
+      <div data-reveal style="--d:.16s"><span class="display">03</span><h3>20 % + Geschenk</h3><p>Ab 3 Produkten <strong>20 % Eröffnungsrabatt</strong> – und jede Geschenkbox kommt mit der Reformbar-Leinentasche, <strong>gratis von uns</strong>.</p></div>
     </div>
   </section>
 
@@ -73,7 +74,7 @@ const cfg = { url: `https://formsubmit.co/ajax/${site.email}`, wa: site.whatsapp
               ))}
               <div class="gh-x free">
                 <img src="/img/shop/tasche.webp" alt="" width="160" height="160" loading="lazy" />
-                <span class="gh-x-t"><strong>Reformbar Jutebeutel</strong><small>immer dabei</small></span>
+                <span class="gh-x-t"><strong>Reformbar Leinentasche</strong><small>immer dabei</small></span>
                 <span class="gh-x-p">gratis</span>
               </div>
             </div>
@@ -83,7 +84,8 @@ const cfg = { url: `https://formsubmit.co/ajax/${site.email}`, wa: site.whatsapp
         <aside class="gh-side">
           <h3 class="display">Deine Geschenkbox</h3>
           <ul class="gh-sum" data-sum></ul>
-          <p class="gh-total">Extras gesamt: <strong data-total>0,00 €</strong><small>zzgl. Gutscheinwert</small></p>
+          <p class="gh-promo" data-promo>Noch <span data-need>2</span> Produkt(e) bis zu 20 % Eröffnungsrabatt</p>
+          <p class="gh-total">Extras gesamt: <s data-old hidden></s> <strong data-total>0,00 €</strong><small>zzgl. Gutscheinwert · Gutschein zählt als Produkt</small></p>
           <label class="fld">Dein Name *<input type="text" name="name" autocomplete="name" required /></label>
           <label class="fld">Telefon<input type="tel" name="tel" autocomplete="tel" /></label>
           <label class="fld">E-Mail *<input type="email" name="email" autocomplete="email" required /></label>
@@ -118,7 +120,10 @@ const cfg = { url: `https://formsubmit.co/ajax/${site.email}`, wa: site.whatsapp
   const state = () => {
     const g = (form.querySelector('input[name="gutschein"]:checked') as HTMLInputElement)?.value || '';
     const extras = [...form.querySelectorAll<HTMLInputElement>('input[name="extra"]:checked')];
-    return { g, wert: val('wert'), extras, sumX: extras.reduce((a, e) => a + (Number(e.dataset.price) || 0), 0) };
+    const raw = extras.reduce((a, e) => a + (Number(e.dataset.price) || 0), 0);
+    const count = 1 + extras.length;
+    const promo = count >= 3;
+    return { g, wert: val('wert'), extras, raw, count, promo, sumX: promo ? raw * 0.8 : raw };
   };
   const text = () => {
     const s = state();
@@ -126,8 +131,9 @@ const cfg = { url: `https://formsubmit.co/ajax/${site.email}`, wa: site.whatsapp
       'Geschenkbox-Anfrage über reformbar.at',
       `Gutschein: ${s.g}${s.wert ? ' – ' + s.wert : ''}`,
       `Extras: ${s.extras.length ? s.extras.map((e) => e.value).join(', ') : 'keine'}`,
-      'Jutebeutel: gratis dabei',
-      `Extras gesamt: ${fmt(s.sumX)} (zzgl. Gutscheinwert)`,
+      'Leinentasche: gratis dabei',
+      s.promo ? `Eröffnungsangebot: 20 % ab 3 Produkten (${s.count} Produkte)` : '',
+      `Extras gesamt: ${fmt(s.sumX)}${s.promo ? ' statt ' + fmt(s.raw) : ''} (zzgl. Gutscheinwert)`,
       '',
       `Name: ${val('name')}`, `Telefon: ${val('tel') || '–'}`, `E-Mail: ${val('email')}`,
       val('msg') ? `Wunsch: ${val('msg')}` : '',
@@ -139,8 +145,12 @@ const cfg = { url: `https://formsubmit.co/ajax/${site.email}`, wa: site.whatsapp
     const li = (t: string) => { const el = document.createElement('li'); el.textContent = t; sum.appendChild(el); };
     li(`Gutschein: ${s.g}${s.wert ? ' – ' + s.wert : ''}`);
     s.extras.forEach((e) => li(e.value));
-    li('Jutebeutel – gratis');
+    li('Leinentasche – gratis');
     total.textContent = fmt(s.sumX);
+    const old = form.querySelector<HTMLElement>('[data-old]')!; old.hidden = !s.promo || !s.raw; old.textContent = fmt(s.raw);
+    const pr = form.querySelector<HTMLElement>('[data-promo]')!;
+    if (s.promo) { pr.textContent = '🎁 20 % Eröffnungsrabatt aktiv – inkl. gratis Leinentasche'; pr.classList.add('on'); }
+    else { pr.innerHTML = `Noch <strong>${3 - s.count}</strong> Produkt(e) bis zu 20 % Eröffnungsrabatt`; pr.classList.remove('on'); }
   };
   form.addEventListener('change', render);
   form.addEventListener('input', render);
@@ -177,7 +187,14 @@ const cfg = { url: `https://formsubmit.co/ajax/${site.email}`, wa: site.whatsapp
   .gh-hero-in { display: grid; grid-template-columns: 1.2fr 1fr; gap: clamp(28px, 5vw, 80px); align-items: center; }
   .gh-hero h1 { font-size: clamp(42px, 6.6vw, 104px); }
   .gh-lead { max-width: 560px; margin: 24px 0 30px; }
-  .gh-pic { margin: 0; border-radius: 28px; overflow: hidden; box-shadow: 0 40px 80px -50px rgba(16, 28, 133, 0.45); }
+  .gh-offer { background: #fff; border-left: 4px solid var(--blue); border-radius: 12px; padding: 14px 18px; margin: -8px 0 26px; max-width: 560px; color: #3d3a35; }
+  .gh-offer strong { color: var(--blue); }
+  .gh-badge { position: absolute; top: 18px; right: 18px; width: 116px; height: 116px; border-radius: 50%; background: var(--blue); color: #fff; display: grid; place-content: center; text-align: center; font-family: var(--display); font-weight: 800; font-size: 30px; line-height: 1; transform: rotate(8deg); box-shadow: 0 16px 30px -12px rgba(16,28,133,.6); }
+  .gh-badge small { display: block; font-family: var(--body, Inter), sans-serif; font-size: 11px; font-weight: 600; margin-top: 6px; letter-spacing: .02em; }
+  .gh-promo { margin-top: 12px; font-size: 13.5px; padding: 10px 12px; border-radius: 12px; background: var(--cream); color: #3d3a35; }
+  .gh-promo.on { background: #e7f6ec; color: #17633a; font-weight: 600; }
+  .gh-total s { color: var(--mute); font-size: 14px; }
+  .gh-pic { position: relative; margin: 0; border-radius: 28px; overflow: hidden; box-shadow: 0 40px 80px -50px rgba(16, 28, 133, 0.45); }
   .gh-pic img { width: 100%; height: auto; }
   .gh-why-in { display: grid; grid-template-columns: repeat(3, 1fr); gap: 16px; }
   .gh-why-in > div { background: #fff; border-radius: 24px; padding: 28px; }
