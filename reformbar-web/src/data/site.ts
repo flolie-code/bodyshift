@@ -76,6 +76,7 @@ export const services: Service[] = [
     calendar: true,
     image: '/img/reformer-studio.webp',
     gallery: [
+      { src: '/img/reformer/klasse.webp', alt: 'Reformer-Kleingruppe bei der gleichen Übung', w: 1800, h: 1208 },
       { src: '/img/reformer/gruppe.webp', alt: 'Seitdehnung zu zweit am Reformer in der Reformbar', w: 1800, h: 1208 },
       { src: '/img/reformer/korrektur.webp', alt: 'Trainerin erklärt einer Kundin eine Übung am Reformer', w: 1450, h: 1800 },
       { src: '/img/reformer/box.webp', alt: 'Übung auf der Box am Reformer', w: 1800, h: 1208 },
@@ -133,6 +134,7 @@ export const services: Service[] = [
     gallery: [
       { src: '/img/bodyforming/behandlung.webp', alt: 'Die Gurte mit Pads werden in entspannter Atmosphäre angelegt', w: 1450, h: 1800 },
       { src: '/img/bodyforming/gurte.webp', alt: 'Detail: Gurte mit Pads am Bauch', w: 928, h: 1152 },
+      { src: '/img/bodyforming/messen.webp', alt: 'Messung mit dem Maßband vor dem Start', w: 1450, h: 1800 },
       { src: '/img/bodyforming/entspannt.webp', alt: 'Kundin liegt entspannt während der Bodyforming-Anwendung', w: 1450, h: 1800 },
     ],
     seoTitle: 'Bodyforming Feldbach – Körperformung mit Plan',
