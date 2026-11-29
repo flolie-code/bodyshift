@@ -9,14 +9,14 @@ export const site = {
   street: 'Ungarstraße 2–4',
   zip: '8330',
   // Hauptnummer = Studio direkt; Zentrale (Body Shift) als Zusatz
-  phone: '0676 30 73 860',
-  phoneHref: '+436763073860',
+  phone: '0676 6784 373',
+  phoneHref: '+436766784373',
   centralPhone: '0676 380 62 22',
   centralPhoneHref: '+436763806222',
   // Online-Buchung über Eversports: auf true stellen, sobald die Kurse freigegeben sind
   bookingLive: false,
   eversportsWidgetId: '203d1836-1d13-41e2-9a66-fad7f5098ab5',
-  whatsapp: '436763806222', // WhatsApp immer über die Zentrale
+  whatsapp: '436766784373', // WhatsApp über die Studio-Nummer
   email: 'studio@reformbar.at',
   hours: 'Termine nach Vereinbarung',
   opening: 'Eröffnung: Freitag, 15. Jänner 2027, 18 Uhr',
