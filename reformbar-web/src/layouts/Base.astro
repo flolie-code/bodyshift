@@ -88,7 +88,7 @@ const year = new Date().getFullYear();
   <body>
     <a class="skip" href="#inhalt">Zum Inhalt springen</a>
 
-    <a class="ob" href="/geschenke/"><span class="ob-dot" aria-hidden="true"></span><strong>Eröffnung am 15. Jänner 2027</strong><span class="ob-sep" aria-hidden="true">·</span><span class="ob-more">Geschenkboxen: 20 % ab 3 Produkten →</span></a>
+    <a class="ob" href="/geschenke/"><span class="ob-dot" aria-hidden="true"></span><strong>Eröffnung am Freitag, 15. Jänner 2027</strong><span class="ob-sep" aria-hidden="true">·</span><span class="ob-more">20 % auf alle Geschenkboxen →</span></a>
     <header class="nav" data-nav>
       <a href="/" class="nav-logo" aria-label="Reformbar – Startseite"><Logo /></a>
       <nav class="nav-links" aria-label="Hauptnavigation">
@@ -247,12 +247,18 @@ const year = new Date().getFullYear();
 <style is:global>
   :root { --ob: 40px; }
   body { padding-top: var(--ob); }
-  .ob { position: fixed; top: 0; left: 0; right: 0; height: var(--ob); z-index: 120; display: flex; align-items: center; justify-content: center; gap: 10px; padding: 0 var(--pad); background: var(--blue); color: #fff; font-size: 16.5px; letter-spacing: 0.01em; white-space: nowrap; overflow: hidden; }
+  .ob { position: fixed; top: 0; left: 0; right: 0; height: var(--ob); z-index: 120; display: flex; align-items: center; justify-content: center; gap: 10px; padding: 0 var(--pad); background: linear-gradient(90deg, #EDB95E, #F6D48F 50%, #EDB95E); color: var(--blue); font-size: 16.5px; letter-spacing: 0.01em; white-space: nowrap; overflow: hidden; box-shadow: 0 1px 0 rgba(26,45,184,.12); }
   .ob strong { font-family: var(--display); font-weight: 800; letter-spacing: -0.01em; }
-  .ob-more { opacity: 0.9; text-decoration: underline; text-underline-offset: 3px; text-decoration-color: rgba(255,255,255,.45); }
-  .ob-dot { width: 8px; height: 8px; border-radius: 50%; background: var(--champ); flex: none; animation: obPulse 2s infinite; }
-  @keyframes obPulse { 0%, 100% { box-shadow: 0 0 0 0 rgba(248,225,197,.7); } 50% { box-shadow: 0 0 0 6px rgba(248,225,197,0); } }
-  @media (max-width: 700px) { .ob { font-size: 15px; } .ob-sep, .ob-more { display: none; } }
+  .ob-more { font-weight: 600; text-decoration: underline; text-underline-offset: 3px; text-decoration-color: rgba(26,45,184,.4); }
+  .ob:hover .ob-more { text-decoration-color: var(--blue); }
+  .ob-dot { width: 8px; height: 8px; border-radius: 50%; background: var(--blue); flex: none; animation: obPulse 2s infinite; }
+  @keyframes obPulse { 0%, 100% { box-shadow: 0 0 0 0 rgba(26,45,184,.5); } 50% { box-shadow: 0 0 0 6px rgba(26,45,184,0); } }
+  @media (max-width: 700px) {
+    :root { --ob: 50px; }
+    .ob { flex-direction: column; gap: 1px; font-size: 14px; line-height: 1.2; }
+    .ob-dot, .ob-sep { display: none; }
+    .ob-more { font-size: 13.5px; }
+  }
   .nav {
     position: fixed; inset: var(--ob) 0 auto 0; z-index: 100;
     display: flex; align-items: center; justify-content: space-between; gap: 24px;
