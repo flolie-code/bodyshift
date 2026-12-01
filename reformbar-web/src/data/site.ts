@@ -3,7 +3,7 @@
 export const site = {
   name: 'Reformbar',
   url: 'https://reformbar.at',
-  tagline: 'Dein Studio in Feldbach für Reformer Pilates, Matten-Pilates, Yoga, 1:1 Coaching, Bodyforming & Beckenbodentraining',
+  tagline: 'Dein Studio in Feldbach für Reformer Pilates, Matten-Pilates, Yoga, Bodyforming & Beckenbodentraining',
   city: 'Feldbach',
   region: 'Steiermark',
   street: 'Ungarstraße 2–4',
@@ -134,29 +134,6 @@ export const services: Service[] = [
       'Yoga in Feldbach: fließende Einheiten für Beweglichkeit, Atem und Ruhe – in kleinen Gruppen in der Reformbar. Jetzt Platz anfragen.',
   },
   {
-    slug: 'personal-coaching',
-    name: '1:1 Coaching',
-    short: 'Deine Einheit, dein Tempo, deine Ziele – ungeteilte Aufmerksamkeit.',
-    claim: 'Nur du. Nur dein Ziel.',
-    intro:
-      'Im 1:1 Coaching gehört die ganze Einheit dir. Wir arbeiten an deinem persönlichen Ziel – ob Technik am Reformer, Haltung, Beweglichkeit oder der Wiedereinstieg nach einer Pause. Jede Übung wird auf dich abgestimmt.',
-    benefits: [
-      { title: 'Volle Aufmerksamkeit', text: 'Eine Trainerin, ein Mensch, ein Ziel.' },
-      { title: 'Flexible Termine', text: 'Wir finden eine Zeit, die in deinen Kalender passt.' },
-      { title: 'Schneller Fortschritt', text: 'Direkte Korrektur bringt dich rascher voran.' },
-    ],
-    forWhom: ['Du hast ein konkretes Ziel', 'Du möchtest sicher einsteigen, bevor du in die Gruppe gehst', 'Du schätzt Ruhe und Privatsphäre beim Training'],
-    faq: [
-      { q: 'Was kann ich im 1:1 Coaching trainieren?', a: 'Alles aus unserem Angebot – Reformer, Matte, Yoga oder Beckenboden – genau auf dein Ziel abgestimmt.' },
-      { q: 'Wie vereinbare ich einen Termin?', a: 'Schick uns eine kurze Anfrage mit deinem Wunschzeitraum – wir melden uns persönlich bei dir.' },
-    ],
-    calendar: false,
-    image: '/img/coaching.webp',
-    seoTitle: 'Personal Training & 1:1 Coaching Feldbach',
-    seoDescription:
-      '1:1 Coaching in Feldbach: persönliches Training am Reformer, auf der Matte oder im Yoga – ganz auf dein Ziel abgestimmt. Jetzt anfragen.',
-  },
-  {
     slug: 'bodyforming',
     name: 'Bodyforming',
     short: 'Unser neues Konzept für gezielte Körperformung – individuell auf dich abgestimmt.',
@@ -190,7 +167,7 @@ export const services: Service[] = [
   {
     slug: 'beckenbodentraining',
     name: 'Beckenbodentraining',
-    short: 'Sanft und wirksam – Stabilität von innen heraus.',
+    short: 'Entspannt sitzen am Beckenbodenstuhl – ganz ohne aktive Übungen.',
     claim: 'Stabil von innen.',
     intro:
       'Ein kräftiger Beckenboden gibt Halt, entlastet den Rücken und sorgt für ein sicheres Körpergefühl. Auf unserem Beckenbodenstuhl sitzt du ganz entspannt und bekleidet, während moderne Magnetfeld-Impulse deine Beckenbodenmuskulatur gezielt aktivieren – 28 Minuten pro Sitzung, diskret und ohne Leistungsdruck.',

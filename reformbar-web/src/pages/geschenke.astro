@@ -15,7 +15,7 @@ const euro = (p: string) => {
   const m = p.match(/^(\d+),(\d+)/);
   return m ? Number(`${m[1]}.${m[2]}`) : null;
 };
-const voucherTypes = ['Wertgutschein', 'Reformer Pilates', 'Matten-Pilates', 'Yoga', '1:1 Coaching', 'Bodyforming', 'Beckenbodentraining'];
+const voucherTypes = ['Wertgutschein', 'Reformer Pilates', 'Matten-Pilates', 'Yoga', 'Bodyforming', 'Beckenbodentraining'];
 const cfg = { url: `https://formsubmit.co/ajax/${site.email}`, wa: site.whatsapp, mail: site.email, phone: site.phone };
 ---
 <Base
@@ -37,7 +37,7 @@ const cfg = { url: `https://formsubmit.co/ajax/${site.email}`, wa: site.whatsapp
 
   <section class="section gh-why">
     <div class="wrap gh-why-in">
-      <div data-reveal><span class="display">01</span><h3>Gutschein wählen</h3><p>Ein Wertgutschein oder Einheiten für Reformer Pilates, Matten-Pilates, Yoga, 1:1 Coaching, Bodyforming oder Beckenbodentraining.</p></div>
+      <div data-reveal><span class="display">01</span><h3>Gutschein wählen</h3><p>Ein Wertgutschein oder Einheiten für Reformer Pilates, Matten-Pilates, Yoga, Bodyforming oder Beckenbodentraining.</p></div>
       <div data-reveal style="--d:.08s"><span class="display">02</span><h3>Extras dazupacken</h3><p>Yogamatte, Yoga-Block, Trinkflasche oder Reformer-Pilates-Socken – ganz nach Geschmack.</p></div>
       <div data-reveal style="--d:.16s"><span class="display">03</span><h3>20 % + Geschenk</h3><p>Ab 3 Produkten <strong>20 % Eröffnungsrabatt auf den Merch</strong> – und jede Geschenkbox kommt mit der Reformbar-Leinentasche, <strong>gratis von uns</strong>.</p></div>
     </div>

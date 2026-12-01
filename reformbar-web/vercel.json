@@ -1,0 +1,1 @@
+{ "redirects": [ { "source": "/personal-coaching/", "destination": "/", "permanent": true }, { "source": "/personal-coaching", "destination": "/", "permanent": true } ] }
