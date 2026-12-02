@@ -76,6 +76,9 @@ export const services: Service[] = [
     calendar: true,
     image: '/img/reformer-studio.webp',
     gallery: [
+      { src: '/img/reformer/fokus.webp', alt: 'Konzentriertes Training am Reformer in der Reformbar Feldbach', w: 1800, h: 1344 },
+      { src: '/img/reformer/trainer.webp', alt: 'Trainer begleitet die Reformer-Kleingruppe', w: 1800, h: 1344 },
+      { src: '/img/reformer/konzentration.webp', alt: 'Reformer Pilates im hellen Studio mit Bogenspiegeln', w: 1800, h: 1344 },
       { src: '/img/reformer/klasse.webp', alt: 'Reformer-Kleingruppe bei der gleichen Übung', w: 1800, h: 1208 },
       { src: '/img/reformer/gruppe.webp', alt: 'Seitdehnung zu zweit am Reformer in der Reformbar', w: 1800, h: 1208 },
       { src: '/img/reformer/korrektur.webp', alt: 'Trainerin erklärt einer Kundin eine Übung am Reformer', w: 1450, h: 1800 },
