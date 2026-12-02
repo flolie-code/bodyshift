@@ -1,10 +1,10 @@
 /* ===== Creme-Design: helle Flächen, Königsblau nur als Akzent (Überschriften, Buttons, Logo) ===== */
-:root { --S1: #F4EFE7; --S2: #FBF8F3; --H: #1A2DB8; --T: #3d3a35; }
+:root { --S1: #FAF7F1; --S2: #FFFDF9; --H: #1A2DB8; --T: #3d3a35; }
 
 /* Flächen, die vorher blau waren */
 .hero, .page-hero, .rev, .for, .vals, .bk-side, .menu, .note, .card.blue, .kt-card.blue { background: var(--S1) !important; color: var(--T) !important; }
 .rev, .vals { background: var(--S2) !important; }
-.for { background: #EDE4D6 !important; }
+.for { background: #F4EEE4 !important; }
 
 /* Überschriften blau, Fließtext warmgrau */
 .hero-h, .page-hero h1, .rev h2, .for h2, .vals h2, .rev-title, .bk-side h2, .note h2, .card.blue h3, .kt-card.blue strong { color: var(--H) !important; }
@@ -14,7 +14,7 @@
 /* "bar"-Schriftzug und Kontur-Wörter in Blau */
 .hero .bar-svg, .hero-h .bar-svg, .page-hero .ib, .rev .ib, .for .ib, .vals .ib, .card.blue .ib { color: var(--blue) !important; }
 .page-hero .ol, .for .ol { --ol-bg: var(--S1); color: var(--blue); }
-.for .ol { --ol-bg: #EDE4D6; }
+.for .ol { --ol-bg: #F4EEE4; }
 .rev .ol, .vals .ol { --ol-bg: var(--S2); color: var(--blue); }
 
 /* Buttons: weiße Buttons werden blau, helle Outline-Buttons dunkel */
