@@ -1,0 +1,16 @@
+---
+import Bar from '../components/Bar.astro';
+import Base from '../layouts/Base.astro';
+import { site } from '../data/site';
+---
+<Base title="Danke für deine Bestellung | Reformbar" description="Deine Zahlung ist bei uns angekommen." noindex>
+  <section class="page-hero" style="min-height:80svh;display:flex;align-items:center">
+    <div class="wrap">
+      <p class="eyebrow" style="margin-bottom:22px">Zahlung erfolgreich</p>
+      <h1 class="display">Danke – alles ist <Bar class="ib" /></h1>
+      <p class="lead" style="margin:28px 0 14px;max-width:640px">Deine Zahlung ist bei uns angekommen. Die Bestätigung bekommst du per E-Mail.</p>
+      <p class="lead" style="margin:0 0 32px;max-width:640px">Produkte und Geschenkboxen holst du ab der Eröffnung am <strong>Freitag, 15. Jänner 2027</strong> bei uns im Studio in der {site.street}, {site.zip} {site.city} ab. Für gekaufte Einheiten melden wir uns persönlich zur Terminvereinbarung. Fragen? Ruf uns an unter <a href={`tel:${site.phoneHref}`}>{site.phone}</a>.</p>
+      <a href="/" class="btn white">Zur Startseite <span class="arr">→</span></a>
+    </div>
+  </section>
+</Base>

@@ -2,7 +2,9 @@
 import Bar from '../components/Bar.astro';
 import Base from '../layouts/Base.astro';
 import ScrollFilm from '../components/ScrollFilm.astro';
-import { products, site } from '../data/site';
+import { products, site, services } from '../data/site';
+import { catalog, euro } from '../data/catalog.mjs';
+const sessions = services.filter((sv) => sv.slug !== 'reformer-pilates').map((sv) => ({ sv, packs: Object.entries(catalog).filter(([, c]) => c.kind === 'session' && c.service === sv.slug) })).filter((g) => g.packs.length);
 const cats = [...new Set(products.map((p) => p.category))];
 const wa = (p: string) => `https://wa.me/${site.whatsapp}?text=${encodeURIComponent(`Hallo Reformbar-Team! Ich interessiere mich für: ${p}`)}`;
 const schema = [{
@@ -64,11 +66,28 @@ const schema = [{
               <p>{p.text}</p>
               <div class="foot">
                 <span class="price">{p.price}</span>
-                {p.slug === 'gutschein' ? <a class="pill" href="/geschenke/">Zusammenstellen <span class="arr">→</span></a> : <a class="pill" href={wa(p.name)} target="_blank" rel="noopener">Anfragen <span class="arr">→</span></a>}
+                {p.slug === 'gutschein' ? <a class="pill" href="/geschenke/">Zusammenstellen <span class="arr">→</span></a> : catalog[p.slug]?.price ? <button type="button" class="pill" data-add={p.slug}>In den Warenkorb <span class="arr">+</span></button> : <a class="pill" href={wa(p.name)} target="_blank" rel="noopener">Anfragen <span class="arr">→</span></a>}
               </div>
             </div>
           </article>
         ))}
+      </div>
+      <div class="sess" id="sessions">
+        <p class="eyebrow">Online kaufen</p>
+        <h2 class="display">Einheiten &amp; Blöcke</h2>
+        <p class="lead">Kauf deine Einheiten bequem online – wir melden uns danach zur Terminvereinbarung. Reformer Pilates buchst du direkt im Kursplan.</p>
+        <div class="sess-grid">
+          {sessions.map(({ sv, packs }) => (
+            <div class="sess-card">
+              <h3 class="display"><a href={`/${sv.slug}/`}>{sv.name}</a></h3>
+              <ul>
+                {packs.map(([id, c]) => (
+                  <li><span>{c.name.replace(/^.* – /, '')}</span>{c.price ? <><strong>{euro(c.price)}</strong><button type="button" class="pill sm" data-add={id} aria-label={`${c.name} in den Warenkorb`}>+</button></> : <em>Preis folgt</em>}</li>
+                ))}
+              </ul>
+            </div>
+          ))}
+        </div>
       </div>
       <div class="note" data-reveal>
         <h2 class="display">So kommst du zu deinem Produkt</h2>
@@ -116,4 +135,15 @@ const schema = [{
   .note a { text-decoration: underline; text-underline-offset: 3px; }
   @media (max-width: 1000px) { .grid { grid-template-columns: 1fr 1fr; } }
   @media (max-width: 600px) { .grid { grid-template-columns: 1fr; gap: 12px; } }
+  .sess { margin: clamp(60px, 8vw, 110px) 0 20px; }
+  .sess h2 { font-size: clamp(32px, 4vw, 56px); color: var(--blue); margin: 10px 0 14px; }
+  .sess .lead { max-width: 620px; margin-bottom: 28px; }
+  .sess-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(240px, 1fr)); gap: 16px; }
+  .sess-card { background: #fff; border-radius: 24px; padding: 24px; }
+  .sess-card h3 { font-size: 22px; color: var(--blue); margin-bottom: 12px; }
+  .sess-card ul { list-style: none; display: grid; gap: 10px; }
+  .sess-card li { display: flex; align-items: center; gap: 10px; font-size: 15px; }
+  .sess-card li span { flex: 1; }
+  .sess-card li em { color: var(--mute); font-style: normal; font-size: 13.5px; }
+  .pill.sm { padding: 6px 12px; }
 </style>

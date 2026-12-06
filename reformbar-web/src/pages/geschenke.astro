@@ -16,6 +16,7 @@ const euro = (p: string) => {
   return m ? Number(`${m[1]}.${m[2]}`) : null;
 };
 const voucherTypes = ['Wertgutschein', 'Reformer Pilates', 'Matten-Pilates', 'Yoga', 'Bodyforming', 'Beckenbodentraining'];
+const voucherSlug: Record<string, string> = { 'Wertgutschein': 'wert', 'Reformer Pilates': 'reformer-pilates', 'Matten-Pilates': 'matten-pilates', 'Yoga': 'yoga', 'Bodyforming': 'bodyforming', 'Beckenbodentraining': 'beckenbodentraining' };
 const cfg = { url: `https://formsubmit.co/ajax/${site.email}`, wa: site.whatsapp, mail: site.email, phone: site.phone };
 ---
 <Base
@@ -55,7 +56,7 @@ const cfg = { url: `https://formsubmit.co/ajax/${site.email}`, wa: site.whatsapp
             <legend><span>1</span> Dein Gutschein</legend>
             <div class="chips">
               {voucherTypes.map((t, i) => (
-                <label><input type="radio" name="gutschein" value={t} checked={i === 0} /><span>{t}</span></label>
+                <label><input type="radio" name="gutschein" value={t} data-kind={voucherSlug[t]} checked={i === 0} /><span>{t}</span></label>
               ))}
             </div>
             <label class="fld gh-val">Wert in € oder Anzahl Einheiten<input type="text" name="wert" placeholder="z. B. 100 € oder 5 Einheiten" /></label>
@@ -66,7 +67,7 @@ const cfg = { url: `https://formsubmit.co/ajax/${site.email}`, wa: site.whatsapp
             <div class="gh-extras">
               {extras.map((e) => (
                 <label class="gh-x">
-                  <input type="checkbox" name="extra" value={e.label} data-price={euro(e.price) ?? ''} />
+                  <input type="checkbox" name="extra" value={e.label} data-id={e.slug} data-price={euro(e.price) ?? ''} />
                   <img src={e.image} alt="" width="160" height="160" loading="lazy" />
                   <span class="gh-x-t"><strong>{e.label}</strong><small>{e.note}</small></span>
                   <span class="gh-x-p">{euro(e.price) ? e.price : 'auf Anfrage'}</span>
@@ -92,9 +93,11 @@ const cfg = { url: `https://formsubmit.co/ajax/${site.email}`, wa: site.whatsapp
           <label class="fld">Wunsch / Widmung (optional)<textarea name="msg" rows="2"></textarea></label>
           <input type="text" name="_honey" class="hp" tabindex="-1" autocomplete="off" aria-hidden="true" />
           <p class="gh-msg" data-msg role="status" aria-live="polite" hidden></p>
-          <button type="submit" class="btn" data-send>Geschenk anfragen <span class="arr">→</span></button>
+          <button type="button" class="btn" data-pay>Jetzt online bezahlen <span class="arr">→</span></button>
+          <p class="gh-pm">Karte · Apple Pay · Google Pay · Klarna · EPS · PayPal</p>
+          <button type="submit" class="btn line" data-send>Lieber anfragen <span class="arr">→</span></button>
           <button type="button" class="btn line" data-wa>Per WhatsApp anfragen</button>
-          <p class="gh-note">Wir melden uns persönlich zur Bestätigung und Übergabe. Bezahlung bequem bei Abholung im Studio. Mehr in der <a href="/datenschutz/">Datenschutzerklärung</a>.</p>
+          <p class="gh-note">Wir melden uns persönlich zur Bestätigung und Übergabe. Online bezahlen oder bei Abholung im Studio – wie du magst. Mehr in der <a href="/datenschutz/">Datenschutzerklärung</a>.</p>
         </aside>
       </form>
     </div>
@@ -160,6 +163,23 @@ const cfg = { url: `https://formsubmit.co/ajax/${site.email}`, wa: site.whatsapp
     if (!val('name') || !/^\S+@\S+\.\S+$/.test(val('email'))) { show('Bitte noch Name und eine gültige E-Mail angeben.', false); return false; }
     return true;
   };
+  form.querySelector('[data-pay]')!.addEventListener('click', async () => {
+    const btn = form.querySelector<HTMLButtonElement>('[data-pay]')!;
+    const g = form.querySelector<HTMLInputElement>('input[name="gutschein"]:checked');
+    const kind = g?.dataset.kind || 'wert';
+    const num = Number((val('wert').match(/\d+(?:[.,]\d+)?/) || ['0'])[0].replace(',', '.'));
+    if (!num) { show(kind === 'wert' ? 'Bitte den Gutscheinwert in € eintragen (z. B. 100).' : 'Bitte die Anzahl der Einheiten eintragen (z. B. 5).', false); return; }
+    const extras = [...form.querySelectorAll<HTMLInputElement>('input[name="extra"]:checked')].map((e) => e.dataset.id);
+    btn.disabled = true; btn.textContent = 'Weiterleitung …';
+    try {
+      const r = await fetch('/api/checkout', { method: 'POST', headers: { 'Content-Type': 'application/json' }, body: JSON.stringify({ type: 'gift', voucher: kind === 'wert' ? { kind, amount: num } : { kind, units: num }, extras, message: val('msg') }) });
+      const j = await r.json().catch(() => ({}));
+      if (r.ok && j.url) { window.location.href = j.url; return; }
+      show(r.status === 503 || r.status === 404 ? 'Die Online-Zahlung ist in Kürze verfügbar – schick uns bis dahin gerne deine Anfrage.' : (j.error || 'Das hat leider nicht geklappt. Bitte versuch es nochmal.'), false);
+    } catch { show('Keine Verbindung. Bitte versuch es nochmal.', false); }
+    btn.disabled = false; btn.innerHTML = 'Jetzt online bezahlen <span class="arr">→</span>';
+  });
+  if (new URLSearchParams(location.search).get('zahlung') === 'abgebrochen') show('Die Zahlung wurde abgebrochen – deine Auswahl kannst du einfach nochmal abschicken.', false);
   form.querySelector('[data-wa]')!.addEventListener('click', () => {
     window.open(`https://wa.me/${cfg.wa}?text=${encodeURIComponent(text())}`, '_blank', 'noopener');
   });
@@ -178,7 +198,7 @@ const cfg = { url: `https://formsubmit.co/ajax/${site.email}`, wa: site.whatsapp
       window.location.href = `mailto:${cfg.mail}?subject=${encodeURIComponent('Geschenkbox-Anfrage')}&body=${encodeURIComponent(text())}`;
       show(`Wir haben dein Mailprogramm mit der Anfrage geöffnet – bitte dort nur noch auf „Senden“ tippen. Oder ruf uns an: ${cfg.phone}.`, false);
     } finally {
-      btn.disabled = false; btn.innerHTML = 'Geschenk anfragen <span class="arr">→</span>';
+      btn.disabled = false; btn.innerHTML = 'Lieber anfragen <span class="arr">→</span>';
     }
   });
 </script>
@@ -193,6 +213,7 @@ const cfg = { url: `https://formsubmit.co/ajax/${site.email}`, wa: site.whatsapp
   .gh-badge small { display: block; font-family: var(--body, Inter), sans-serif; font-size: 11px; font-weight: 600; margin-top: 6px; letter-spacing: .02em; }
   .gh-promo { margin-top: 12px; font-size: 13.5px; padding: 10px 12px; border-radius: 12px; background: var(--cream); color: #3d3a35; }
   .gh-promo.on { background: #e7f6ec; color: #17633a; font-weight: 600; }
+  .gh-pm { font-size: 12.5px; color: var(--mute); text-align: center; margin: -4px 0 4px; }
   .gh-total s { color: var(--mute); font-size: 14px; }
   .gh-pic { position: relative; margin: 0; border-radius: 28px; overflow: hidden; box-shadow: 0 40px 80px -50px rgba(16, 28, 133, 0.45); }
   .gh-pic img { width: 100%; height: auto; }

@@ -4,11 +4,13 @@ import Eversports from '../components/Eversports.astro';
 import Reviews from '../components/Reviews.astro';
 import Base from '../layouts/Base.astro';
 import { services, site } from '../data/site';
+import { catalog, euro } from '../data/catalog.mjs';
 export function getStaticPaths() {
   return services.map((s) => ({ params: { service: s.slug }, props: { s } }));
 }
 const { s } = Astro.props;
 const others = services.filter((o) => o.slug !== s.slug);
+const packs = Object.entries(catalog).filter(([, c]) => c.kind === 'session' && c.service === s.slug);
 const cta = s.calendar ? 'Kalender öffnen' : 'Termin anfragen';
 const schema = [
   {
@@ -56,6 +58,26 @@ const schema = [
   </section>
 
   {s.slug === 'reformer-pilates' && <Eversports title="Kursplan & freie Plätze" />}
+
+  {packs.length > 0 && (
+    <section class="section buy">
+      <div class="wrap buy-in">
+        <div>
+          <p class="eyebrow">Online kaufen</p>
+          <h2 class="display h2" data-reveal>Einheiten <span class="ol">sichern</span></h2>
+          <p class="lead">Bezahle bequem online – mit Karte, Apple Pay, Google Pay, Klarna, EPS oder PayPal. Wir melden uns danach persönlich zur Terminvereinbarung.</p>
+        </div>
+        <ul class="buy-list">
+          {packs.map(([id, c]) => (
+            <li>
+              <span>{c.name.replace(/^.* – /, '')}</span>
+              {c.price ? <><strong>{euro(c.price)}</strong><button type="button" class="pill" data-add={id}>In den Warenkorb <span class="arr">+</span></button></> : <em>Preis folgt – <a href="/kontakt/">anfragen</a></em>}
+            </li>
+          ))}
+        </ul>
+      </div>
+    </section>
+  )}
 
   {s.gallery && (
     <section class="section sg">
@@ -112,6 +134,14 @@ const schema = [
 </Base>
 
 <style>
+  .buy-in { display: grid; grid-template-columns: 1fr 1fr; gap: clamp(28px, 5vw, 80px); align-items: center; }
+  .buy .lead { margin-top: 16px; }
+  .buy-list { list-style: none; display: grid; gap: 12px; }
+  .buy-list li { display: flex; align-items: center; gap: 14px; background: #fff; border-radius: 18px; padding: 16px 18px; }
+  .buy-list li span { flex: 1; font-weight: 600; }
+  .buy-list li em { font-style: normal; color: var(--mute); font-size: 14px; }
+  .buy-list li em a { text-decoration: underline; }
+  @media (max-width: 760px) { .buy-in { grid-template-columns: 1fr; } .buy-list li { flex-wrap: wrap; } }
   .sh { display: grid; grid-template-columns: 1fr clamp(240px, 30vw, 420px); gap: 40px; align-items: end; }
   .crumb { opacity: 0.75; margin-bottom: 26px; }
   .crumb a { text-decoration: underline; text-underline-offset: 3px; }

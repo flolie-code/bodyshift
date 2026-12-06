@@ -6,6 +6,7 @@ import '../styles/theme.css';
 import { site, services } from '../data/site';
 import Logo from '../components/Logo.astro';
 import Motion from '../components/Motion.astro';
+import Cart from '../components/Cart.astro';
 import Bar from '../components/Bar.astro';
 
 interface Props {
@@ -120,6 +121,7 @@ const year = new Date().getFullYear();
 
     <main id="inhalt"><slot /></main>
     <Motion />
+    <Cart />
 
     <footer class="footer">
       <div class="wrap">

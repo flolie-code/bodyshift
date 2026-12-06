@@ -1,0 +1,129 @@
+---
+// Warenkorb (Shop & Sessions) mit Stripe-Checkout. Buttons irgendwo auf der Seite: <button data-add="yogamatte">
+import { catalog } from '../data/catalog.mjs';
+import { site } from '../data/site';
+const pub = Object.fromEntries(Object.entries(catalog).filter(([, c]) => c.price).map(([k, c]) => [k, { n: c.name, p: c.price }]));
+const cfg = { cat: pub, wa: site.whatsapp, phone: site.phone };
+---
+<button type="button" class="cart-fab" data-cart-open hidden aria-label="Warenkorb öffnen">
+  <svg viewBox="0 0 24 24" width="22" height="22" aria-hidden="true"><path fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" d="M5 8h14l-1.2 11.2a1 1 0 0 1-1 .8H7.2a1 1 0 0 1-1-.8L5 8Zm3 0V6.5a4 4 0 0 1 8 0V8"/></svg>
+  <span data-cart-count>0</span>
+</button>
+
+<div class="cart" data-cart hidden>
+  <div class="cart-bg" data-cart-close></div>
+  <aside class="cart-panel" role="dialog" aria-modal="true" aria-labelledby="cart-h">
+    <div class="cart-head">
+      <h2 id="cart-h" class="display">Warenkorb</h2>
+      <button type="button" class="cart-x" data-cart-close aria-label="Schließen">×</button>
+    </div>
+    <ul class="cart-list" data-cart-list></ul>
+    <p class="cart-empty" data-cart-empty>Dein Warenkorb ist noch leer.</p>
+    <div class="cart-foot">
+      <p class="cart-total">Gesamt <strong data-cart-total>0,00 €</strong></p>
+      <p class="cart-msg" data-cart-msg role="status" aria-live="polite" hidden></p>
+      <button type="button" class="btn cart-pay" data-cart-pay>Sicher bezahlen <span class="arr">→</span></button>
+      <p class="cart-pm">Karte · Apple Pay · Google Pay · Klarna · EPS · PayPal</p>
+      <p class="cart-note">Abholung der Produkte ab Eröffnung im Studio Feldbach. Für Sessions melden wir uns zur Terminvereinbarung. Sichere Zahlung über Stripe.</p>
+    </div>
+  </aside>
+</div>
+<script type="application/json" id="cart-cfg" set:html={JSON.stringify(cfg)} />
+
+<script>
+  const cfg = JSON.parse(document.getElementById('cart-cfg')!.textContent!);
+  const KEY = 'rb-cart';
+  const $ = <T extends HTMLElement>(s: string) => document.querySelector<T>(s)!;
+  const fab = $('[data-cart-open]'), box = $('[data-cart]'), list = $('[data-cart-list]');
+  const fmt = (c: number) => (c / 100).toFixed(2).replace('.', ',') + ' €';
+  let cart: Record<string, number> = {};
+  try { cart = JSON.parse(localStorage.getItem(KEY) || '{}') || {}; } catch { cart = {}; }
+  for (const k of Object.keys(cart)) if (!cfg.cat[k]) delete cart[k];
+  const save = () => { try { localStorage.setItem(KEY, JSON.stringify(cart)); } catch {} };
+  const msg = (t: string, ok = false) => { const m = $('[data-cart-msg]'); m.textContent = t; m.hidden = !t; m.classList.toggle('ok', ok); };
+
+  const render = () => {
+    const ids = Object.keys(cart);
+    const count = ids.reduce((a, k) => a + cart[k], 0);
+    fab.hidden = count === 0;
+    $('[data-cart-count]').textContent = String(count);
+    $('[data-cart-empty]').hidden = count > 0;
+    list.innerHTML = '';
+    let total = 0;
+    for (const id of ids) {
+      const it = cfg.cat[id]; total += it.p * cart[id];
+      const li = document.createElement('li');
+      li.innerHTML = `<span class="ci-n"></span><span class="ci-q"><button type="button" data-dec aria-label="weniger">−</button><b></b><button type="button" data-inc aria-label="mehr">+</button></span><span class="ci-p"></span>`;
+      li.querySelector('.ci-n')!.textContent = it.n;
+      li.querySelector('b')!.textContent = String(cart[id]);
+      li.querySelector('.ci-p')!.textContent = fmt(it.p * cart[id]);
+      li.querySelector('[data-dec]')!.addEventListener('click', () => { cart[id]--; if (cart[id] <= 0) delete cart[id]; save(); render(); });
+      li.querySelector('[data-inc]')!.addEventListener('click', () => { cart[id] = Math.min(20, cart[id] + 1); save(); render(); });
+      list.appendChild(li);
+    }
+    $('[data-cart-total]').textContent = fmt(total);
+    ($('[data-cart-pay]') as HTMLButtonElement).disabled = count === 0;
+  };
+  const open = () => { box.hidden = false; document.documentElement.classList.add('cart-on'); msg(''); };
+  const close = () => { box.hidden = true; document.documentElement.classList.remove('cart-on'); };
+
+  document.addEventListener('click', (e) => {
+    const b = (e.target as HTMLElement).closest<HTMLElement>('[data-add]');
+    if (!b) return;
+    const id = b.dataset.add!;
+    if (!cfg.cat[id]) return;
+    cart[id] = Math.min(20, (cart[id] || 0) + 1); save(); render(); open();
+  });
+  fab.addEventListener('click', open);
+  box.querySelectorAll('[data-cart-close]').forEach((el) => el.addEventListener('click', close));
+  document.addEventListener('keydown', (e) => { if (e.key === 'Escape' && !box.hidden) close(); });
+
+  $('[data-cart-pay]').addEventListener('click', async () => {
+    const btn = $('[data-cart-pay]') as HTMLButtonElement;
+    btn.disabled = true; btn.textContent = 'Weiterleitung …';
+    try {
+      const r = await fetch('/api/checkout', { method: 'POST', headers: { 'Content-Type': 'application/json' }, body: JSON.stringify({ items: Object.entries(cart).map(([id, qty]) => ({ id, qty })) }) });
+      const j = await r.json().catch(() => ({}));
+      if (r.ok && j.url) { window.location.href = j.url; return; }
+      if (r.status === 503 || r.status === 404) {
+        const text = 'Hallo Reformbar-Team! Ich möchte bestellen: ' + Object.entries(cart).map(([id, q]) => `${q}× ${cfg.cat[id].n}`).join(', ');
+        msg(`Die Online-Zahlung ist in Kürze verfügbar. Bis dahin reservieren wir gerne für dich – per WhatsApp oder unter ${cfg.phone}.`);
+        window.open(`https://wa.me/${cfg.wa}?text=${encodeURIComponent(text)}`, '_blank', 'noopener');
+      } else msg(j.error || 'Das hat leider nicht geklappt. Bitte versuch es nochmal.');
+    } catch { msg('Keine Verbindung. Bitte versuch es nochmal.'); }
+    btn.disabled = false; btn.innerHTML = 'Sicher bezahlen <span class="arr">→</span>';
+  });
+
+  const q = new URLSearchParams(location.search);
+  if (q.get('zahlung') === 'abgebrochen' && Object.keys(cart).length) { open(); msg('Die Zahlung wurde abgebrochen – dein Warenkorb ist noch da.'); }
+  if (location.pathname.startsWith('/danke')) { cart = {}; save(); }
+  render();
+</script>
+
+<style is:global>
+  .cart-fab { position: fixed; right: 18px; bottom: 18px; z-index: 130; display: flex; align-items: center; gap: 8px; padding: 12px 16px; border-radius: 99px; background: var(--blue); color: #fff; box-shadow: 0 16px 30px -14px rgba(16,28,133,.6); font-weight: 700; }
+  .cart-fab span { min-width: 22px; height: 22px; border-radius: 99px; background: #fff; color: var(--blue); font-size: 13px; display: grid; place-items: center; padding: 0 6px; }
+  .cart { position: fixed; inset: 0; z-index: 140; }
+  .cart[hidden], .cart-fab[hidden] { display: none; }
+  .cart-bg { position: absolute; inset: 0; background: rgba(22,23,28,.35); }
+  .cart-panel { position: absolute; top: 0; right: 0; bottom: 0; width: min(420px, 100%); background: #FFFDF9; display: flex; flex-direction: column; padding: 24px; overflow-y: auto; box-shadow: -20px 0 60px -30px rgba(0,0,0,.3); }
+  .cart-head { display: flex; justify-content: space-between; align-items: center; margin-bottom: 18px; }
+  .cart-head h2 { font-size: 28px; color: var(--blue); }
+  .cart-x { font-size: 32px; line-height: 1; width: 40px; height: 40px; }
+  .cart-list { list-style: none; display: grid; gap: 12px; }
+  .cart-list li { display: grid; grid-template-columns: 1fr auto; gap: 6px 12px; background: #fff; border-radius: 16px; padding: 14px; font-size: 15px; }
+  .ci-n { grid-column: 1 / -1; font-weight: 600; }
+  .ci-q { display: inline-flex; align-items: center; gap: 10px; }
+  .ci-q button { width: 30px; height: 30px; border-radius: 50%; box-shadow: inset 0 0 0 1.5px rgba(22,23,28,.2); font-size: 18px; }
+  .ci-p { text-align: right; align-self: center; font-weight: 600; }
+  .cart-empty { color: var(--mute); }
+  .cart-foot { margin-top: auto; padding-top: 20px; display: grid; gap: 10px; }
+  .cart-total { display: flex; justify-content: space-between; font-size: 18px; }
+  .cart-pay { justify-content: center; }
+  .cart-pay:disabled { opacity: .5; }
+  .cart-pm { font-size: 12.5px; text-align: center; color: var(--mute); }
+  .cart-note { font-size: 12.5px; color: var(--mute); }
+  .cart-msg { font-size: 14px; padding: 10px 12px; border-radius: 12px; background: #eef1ff; color: var(--blue); }
+  .cart-on body { overflow: hidden; }
+  .add-btn { cursor: pointer; }
+</style>
