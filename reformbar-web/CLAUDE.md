@@ -26,6 +26,8 @@ Antworten an Florian: auf Deutsch, kompakt und klar. Bei Unklarheiten nachfragen
 - Eröffnungsbalken oben (fix, in `Base.astro`): **Königsblau**, „Eröffnung am Freitag, 15. Jänner 2027“ in hellem Creme, „· 20 % auf alle Geschenkboxen →“ in Weiß, Link auf /geschenke/.
 - Keine übertriebene Kamerafahrt. Der ScrollFilm wird nur für die Matte im Shop verwendet.
 
+- Skill „awesome-design-md“ (08.12.2026 getestet): Florian bleibt beim aktuellen Website-Design. **Nicht** übernehmen: Blau #00288A, Schrift Geist, blaue Abschnitte. Grund: kaum Unterschied, und alle Logos/Drucksorten nutzen #1A2DB8. Adresse laut Florian „Ungarstraße 4“ (nicht „Ungarnstraße“ wie im Skill).
+
 ## Bilder (siehe auch ../reformbar-brand/Bild-Briefing.md)
 - Look: natürlich, professionell, hochwertig, **nicht KI-artig**. Ehrliche Mimik, nur leicht angestrengt, kein Dauergrinsen.
 - Aufgeräumt: **keine Handtücher auf oder über dem Reformer**, kein Krempel am Boden (höchstens eine Trinkflasche).
