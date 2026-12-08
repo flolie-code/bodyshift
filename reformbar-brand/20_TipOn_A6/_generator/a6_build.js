@@ -61,7 +61,7 @@ const front=`<div class="page" id="front"><img class="fimg" id="fimg" src="${b64
   <div class="dots"><span>Reformer Pilates</span><i></i><span>Matten-Pilates</span><i></i><span>Yoga</span><i></i><span>Bodyforming</span><i></i><span>Beckenboden</span></div>
  </div>
 </div>
- <div class="cta"><div><b class="tr">Komm vorbei &amp; feier mit uns!</b><span class="tr">Mehr auf der Rückseite</span></div><div class="arrow">→</div></div>
+ <div class="cta"><div><b class="tr">Komm vorbei &amp; feier mit uns!</b><span class="tr">Mehr auf der Rückseite</span></div><div class="arrow"><svg viewBox="0 0 24 24" style="width:4.2mm;height:4.2mm"><path d="M4 12h14M13 6l6 6-6 6" fill="none" stroke="#1A2DB8" stroke-width="2.8" stroke-linecap="round" stroke-linejoin="round"/></svg></div></div>
 </div>`;
 const back=`<div class="page" id="back"><div class="t">
  <div class="abs" style="left:7mm;top:7mm">${plain(30)}</div>
