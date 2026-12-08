@@ -39,8 +39,8 @@ Antworten an Florian: auf Deutsch, kompakt und klar. Bei Unklarheiten nachfragen
 - Geschenkbox: Wertgutschein oder Einheiten plus Extras (Yogamatte 39,90 / Yoga-Block 9,90 / Trinkflasche 29,90 / Grip-Socken 14,90). Leinentasche gratis.
 - **20 % auf den Merch ab 3 Produkten** (der Gutschein zählt als Produkt, der Gutscheinwert selbst ist nicht rabattiert).
 - **Stripe-Checkout**: `api/checkout.js` (Vercel-Funktion) mit Preiskatalog in `src/data/catalog.mjs` (Preise in Cent, `null` = „Preis folgt“). Warenkorb: `src/components/Cart.astro`. Danke-Seite: `/danke/`.
-- Ohne `STRIPE_SECRET_KEY` in Vercel antwortet die API mit 503, und der Warenkorb fällt auf WhatsApp zurück.
-- Offen: Florian legt in Stripe ein Reformbar-Konto bzw. -Branding an (öffentlicher Name „Reformbar Feldbach“, Kontoauszug „REFORMBAR FELDBACH“) und trägt einen eingeschränkten Schlüssel (nur Checkout Sessions: Schreiben) selbst in Vercel ein. Erst Test, dann Live.
+- **Stripe ist LIVE** (seit 08.12.2026): eingeschränkter Live-Schlüssel als `STRIPE_SECRET_KEY` (sensitive, Production + Preview) im Vercel-Projekt. Den Schlüsselwert nie in Code, Commits oder Dateien schreiben. Ohne Schlüssel antwortet die API mit 503, und der Warenkorb fällt auf WhatsApp zurück.
+- Empfohlen: Schlüssel in Stripe rotieren, weil er im Chat stand, und den neuen Wert direkt in Vercel eintragen.
 - Preise: Bodyforming 59,90 statt 159 €, Beckenboden 19,90 statt 39,90 (durchgestrichen anzeigen). Grip-Socken 14,90. Handtuch 19,90, aber erst nach Bestellung kaufbar (in catalog `price: null`, dann 1990). **5er/10er-Blöcke werden nie öffentlich genannt.**
 - Reformer Pilates, Matten-Pilates und Yoga werden über Eversports gebucht und bezahlt, nicht über Stripe.
 - Erhalt: Abholung im Studio (gratis) oder Versand in Österreich 5,90 € (`shipping` in catalog.mjs).
