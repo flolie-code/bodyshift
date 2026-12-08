@@ -16,6 +16,8 @@ export const site = {
   // Online-Buchung über Eversports: auf true stellen, sobald die Kurse freigegeben sind
   bookingLive: true,
   eversportsWidgetId: '203d1836-1d13-41e2-9a66-fad7f5098ab5',
+  // Bodyforming: Online-Terminbuchung über den Kalender (GoHighLevel/LeadConnector, Standort Feldbach)
+  bodyformingBooking: 'https://api.leadconnectorhq.com/widget/booking/CJGUjD8shK6GGZnHJy6u',
   whatsapp: '436766784373', // WhatsApp über die Studio-Nummer
   email: 'studio@reformbar.at',
   hours: 'Termine nach Vereinbarung',
@@ -231,3 +233,6 @@ export const products: Product[] = [
   { slug: 'tasche', name: 'Leinentasche', category: 'Reformbar Essentials', text: 'Naturfarbene Baumwolltasche mit „Alles ist reformbar“-Print – für Matte, Flasche und alles, was du mitnimmst.', image: '/img/shop/tasche.webp', price: '4,90 €', status: 'bald' },
   { slug: 'gutschein', name: 'Gutschein', category: 'Geschenke', text: 'Einheiten oder Wertgutschein zum Verschenken – liebevoll verpackt.', image: '/img/shop/gutschein.webp', price: 'Wert frei wählbar', status: 'verfuegbar' },
 ];
+
+// Ziel für „Kalender öffnen / Termin anfragen“ je Angebot
+export const bookHref = (slug: string) => (slug === 'bodyforming' ? '/bodyforming/#termin' : `/buchen/?angebot=${slug}`);

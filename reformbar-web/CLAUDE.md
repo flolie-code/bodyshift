@@ -48,6 +48,7 @@ Antworten an Florian: auf Deutsch, kompakt und klar. Bei Unklarheiten nachfragen
 - Preise: Bodyforming 59,90 statt 159 €, Beckenboden 19,90 statt 39,90 (durchgestrichen anzeigen). Grip-Socken 14,90. Handtuch 19,90, aber erst nach Bestellung kaufbar (in catalog `price: null`, dann 1990). **5er/10er-Blöcke werden nie öffentlich genannt.**
 - Reformer Pilates, Matten-Pilates und Yoga werden über Eversports gebucht und bezahlt, nicht über Stripe.
 - Erhalt: Abholung im Studio (gratis) oder Versand in Österreich 5,90 € (`shipping` in catalog.mjs).
+- **Bodyforming-Terminbuchung:** eingebetteter GoHighLevel/LeadConnector-Kalender, Standort Feldbach (ID `CJGUjD8shK6GGZnHJy6u`, `site.bodyformingBooking`, Komponente `BodyformingBooking.astro`). Er steht auf /bodyforming/#termin und /buchen/#bodyforming. Alle Bodyforming-Buttons führen über `bookHref()` dorthin. Florian muss im Kalender Name und Adresse auf Reformbar bzw. Ungarstraße 4 umstellen (der Kalender stammt aus dem alten Abnehmen-im-Liegen-Account).
 - Eversports-Kalender ist live (`site.bookingLive=true`, seit 08.12.2026) auf /buchen/ und den Seiten Reformer Pilates, Matten-Pilates und Yoga. Im Widget sind aktuell nur Reformer-Kurse und „Pilates Matte“ angelegt, Yoga fehlt noch in Eversports.
 
 ## Technik & Deploy

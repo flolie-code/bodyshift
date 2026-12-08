@@ -1,0 +1,30 @@
+---
+// Bodyforming-Terminbuchung: eingebetteter Kalender (LeadConnector/GoHighLevel, Standort Feldbach)
+import { site } from '../data/site';
+interface Props { id?: string }
+const { id = 'termin' } = Astro.props;
+const frameId = 'bf-booking-' + id;
+---
+<section class="section bfb" id={id}>
+  <div class="wrap">
+    <div class="bfb-head">
+      <p class="eyebrow">Online-Termin · Bodyforming</p>
+      <h2 class="display h2">Wunschtermin <span class="ol">buchen</span></h2>
+      <p class="lead">Freien Termin auswählen, Daten eintragen – fertig. Du bekommst die Bestätigung direkt per E-Mail.</p>
+    </div>
+    <div class="bfb-box">
+      <iframe src={site.bodyformingBooking} id={frameId} title="Bodyforming Termin buchen" scrolling="no" loading="lazy" style="width:100%;border:none;overflow:hidden;min-height:760px"></iframe>
+      <p class="bfb-fb">Der Kalender lädt nicht? <a href={`tel:${site.phoneHref}`}>Ruf uns an: {site.phone}</a></p>
+    </div>
+  </div>
+</section>
+<script is:inline src="https://link.msgsndr.com/js/form_embed.js" type="text/javascript" defer></script>
+
+<style>
+  .bfb-head { max-width: 760px; margin-bottom: 32px; }
+  .bfb-head .eyebrow { color: var(--blue); margin-bottom: 14px; }
+  .bfb-head .lead { color: #3d3a35; margin-top: 16px; }
+  .bfb-box { background: #fff; border-radius: 28px; padding: clamp(8px, 2vw, 28px); box-shadow: 0 40px 80px -60px rgba(16, 28, 133, 0.5); }
+  .bfb-fb { font-size: 13px; color: var(--mute); margin-top: 14px; text-align: center; }
+  .bfb-fb a { color: var(--blue); text-decoration: underline; }
+</style>

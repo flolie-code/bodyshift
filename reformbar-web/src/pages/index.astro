@@ -3,7 +3,7 @@ import Base from '../layouts/Base.astro';
 import ServiceGrid from '../components/ServiceGrid.astro';
 import Bar from '../components/Bar.astro';
 import Gallery from '../components/Gallery.astro';
-import { services, site } from '../data/site';
+import { services, site, bookHref } from '../data/site';
 const marquee = ['Reformer Pilates', 'Matten-Pilates', 'Bodyforming', 'Beckenbodentraining', 'Reformer Pilates', 'Kleine Gruppen'];
 const schema = [
   { '@context': 'https://schema.org', '@type': 'WebSite', name: site.name, url: site.url, inLanguage: 'de-AT' },
@@ -109,7 +109,7 @@ const schema = [
       <h2 class="display" id="cta-h" data-reveal>Bereit für deine<br />erste <span class="ol">Einheit?</span></h2>
       <div class="cta-btns" data-reveal style="--d:.1s">
         {services.filter((s) => s.calendar).map((s) => (
-          <a href={`/buchen/?angebot=${s.slug}`} class="btn" data-magnetic>{s.name} buchen <span class="arr">→</span></a>
+          <a href={bookHref(s.slug)} class="btn" data-magnetic>{s.name} buchen <span class="arr">→</span></a>
         ))}
         <a href="/kontakt/" class="btn line">Frage stellen</a>
       </div>

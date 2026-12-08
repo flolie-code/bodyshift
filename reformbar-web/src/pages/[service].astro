@@ -1,6 +1,7 @@
 ---
 import Bar from '../components/Bar.astro';
 import Eversports from '../components/Eversports.astro';
+import BodyformingBooking from '../components/BodyformingBooking.astro';
 import Reviews from '../components/Reviews.astro';
 import Base from '../layouts/Base.astro';
 import { services, site } from '../data/site';
@@ -37,7 +38,7 @@ const schema = [
         <p class="eyebrow crumb"><a href="/">Reformbar</a> &nbsp;/&nbsp; Angebot</p>
         <h1 class={`display${s.name.length > 14 ? ' long' : ''}`}>{s.name}<br /><span class="in-feld">in Feldbach</span></h1>
         <p class="lead sh-lead">{s.short}</p>
-        <a href={s.slug === 'reformer-pilates' ? '#reformer-kurse' : `/buchen/?angebot=${s.slug}`} class="btn white" data-magnetic>{cta} <span class="arr">→</span></a>
+        <a href={s.slug === 'reformer-pilates' ? '#reformer-kurse' : s.slug === 'bodyforming' ? '#termin' : `/buchen/?angebot=${s.slug}`} class="btn white" data-magnetic>{cta} <span class="arr">→</span></a>
       </div>
       <div class="sh-arch"><img data-parallax="50" src={s.image} alt={`${s.name} in der Reformbar Feldbach`} width="800" height="900" fetchpriority="high" /></div>
     </div>
@@ -58,6 +59,8 @@ const schema = [
   </section>
 
   {['reformer-pilates', 'matten-pilates', 'yoga'].includes(s.slug) && <Eversports title="Kursplan & freie Plätze" lead={`Freie Plätze sehen, ${s.name}-Kurs wählen und direkt über Eversports buchen und bezahlen.`} />}
+
+  {s.slug === 'bodyforming' && <BodyformingBooking />}
 
   {packs.length > 0 && (
     <section class="section buy">
@@ -118,7 +121,7 @@ const schema = [
             <p>{f.a}</p>
           </details>
         ))}
-        <a href={s.slug === 'reformer-pilates' ? '#reformer-kurse' : `/buchen/?angebot=${s.slug}`} class="btn" style="margin-top:32px" data-magnetic>{cta} <span class="arr">→</span></a>
+        <a href={s.slug === 'reformer-pilates' ? '#reformer-kurse' : s.slug === 'bodyforming' ? '#termin' : `/buchen/?angebot=${s.slug}`} class="btn" style="margin-top:32px" data-magnetic>{cta} <span class="arr">→</span></a>
       </div>
     </div>
   </section>

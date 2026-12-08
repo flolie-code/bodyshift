@@ -1,5 +1,5 @@
 ---
-import { services } from '../data/site';
+import { services, bookHref } from '../data/site';
 const [first, ...rest] = services;
 const last = rest.pop()!;
 const tones = ['blue', 'white', 'sand', 'white'];
@@ -11,7 +11,7 @@ const tones = ['blue', 'white', 'sand', 'white'];
     <div>
       <h3 class="display big"><a href={`/${first.slug}/`}>Reformer<br />Pilates</a></h3>
       <p>{first.short}</p>
-      <a class="pill inv" href={`/buchen/?angebot=${first.slug}`}>Kalender öffnen <span class="arr">→</span></a>
+      <a class="pill inv" href={bookHref(first.slug)}>Kalender öffnen <span class="arr">→</span></a>
     </div>
   </article>
   {rest.map((s, i) => (
@@ -21,7 +21,7 @@ const tones = ['blue', 'white', 'sand', 'white'];
         <h3 class="display"><a href={`/${s.slug}/`}>{s.name}</a></h3>
         <p>{s.short}</p>
       </div>
-      <a class={`pill ${tones[i] === 'blue' ? 'inv' : ''}`} href={`/buchen/?angebot=${s.slug}`}>{s.calendar ? 'Kalender öffnen' : 'Termin anfragen'} <span class="arr">→</span></a>
+      <a class={`pill ${tones[i] === 'blue' ? 'inv' : ''}`} href={bookHref(s.slug)}>{s.calendar ? 'Kalender öffnen' : 'Termin anfragen'} <span class="arr">→</span></a>
     </article>
   ))}
   <article class="card blue wide" data-reveal>
@@ -29,7 +29,7 @@ const tones = ['blue', 'white', 'sand', 'white'];
       <span class="num">06</span>
       <h3 class="display"><a href={`/${last.slug}/`}>{last.name} – deine Einheit, dein Tempo.</a></h3>
     </div>
-    <a class="pill inv" href={`/buchen/?angebot=${last.slug}`}>Termin anfragen <span class="arr">→</span></a>
+    <a class="pill inv" href={bookHref(last.slug)}>Termin anfragen <span class="arr">→</span></a>
   </article>
 </div>
 

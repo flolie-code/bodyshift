@@ -2,6 +2,7 @@
 import Bar from '../components/Bar.astro';
 import Base from '../layouts/Base.astro';
 import Eversports from '../components/Eversports.astro';
+import BodyformingBooking from '../components/BodyformingBooking.astro';
 import { services, site } from '../data/site';
 const cfg = {
   wa: site.whatsapp,
@@ -24,10 +25,12 @@ const cfg = {
 
   <Eversports />
 
+  <BodyformingBooking id="bodyforming" />
+
   <section class="section bk-sec" id="anfrage">
     <div class="wrap">
       <div class="bk-intro">
-        <p class="eyebrow">Matten-Pilates, Yoga, Bodyforming &amp; Beckenboden</p>
+        <p class="eyebrow">Matten-Pilates, Yoga &amp; Beckenboden</p>
         <h2 class="display h2">Wunschtermin anfragen</h2>
         <p class="lead bk-lead">Wähle Angebot, Tag und Zeitfenster – wir melden uns persönlich und bestätigen deinen Termin.</p>
       </div>

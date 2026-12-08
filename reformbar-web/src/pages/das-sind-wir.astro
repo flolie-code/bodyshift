@@ -1,7 +1,7 @@
 ---
 import Bar from '../components/Bar.astro';
 import Base from '../layouts/Base.astro';
-import { services } from '../data/site';
+import { services, bookHref } from '../data/site';
 const values = [
   { t: 'Persönlich', d: 'Kleine Gruppen und ein Team, das dich kennt. Bei uns bist du kein Mitglied mit Nummer.' },
   { t: 'Hochwertig', d: 'Vom Reformer bis zum Handtuch: Wir achten auf jedes Detail, damit du dich wohlfühlst.' },
@@ -50,7 +50,7 @@ const values = [
             <span class="n">0{i + 1}</span>
             <a class="display name" href={`/${s.slug}/`}>{s.name}</a>
             <p>{s.short}</p>
-            <a class="pill" href={`/buchen/?angebot=${s.slug}`}>{s.calendar ? 'Kalender öffnen' : 'Termin anfragen'} <span class="arr">→</span></a>
+            <a class="pill" href={bookHref(s.slug)}>{s.calendar ? 'Kalender öffnen' : 'Termin anfragen'} <span class="arr">→</span></a>
           </div>
         ))}
       </div>
