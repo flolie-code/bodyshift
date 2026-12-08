@@ -1,8 +1,8 @@
 ---
-// Eversports-Buchungswidget (Kursplan Reformer Pilates). Widget-ID aus dem Eversports Manager.
+// Eversports-Buchungswidget (Kursplan: Reformer Pilates, Matten-Pilates, Yoga – je nach Freigabe im Eversports Manager). Widget-ID aus dem Eversports Manager.
 import { site } from '../data/site';
 interface Props { id?: string; title?: string; lead?: string }
-const { id = 'reformer-kurse', title = 'Reformer Pilates live buchen', lead = 'Freie Plätze sehen, Kurs wählen und direkt über Eversports buchen.' } = Astro.props;
+const { id = 'reformer-kurse', title = 'Kursplan & live buchen', lead = 'Freie Plätze sehen, Kurs wählen und direkt über Eversports buchen und bezahlen.' } = Astro.props;
 ---
 <section class="section ev" id={id}>
   <div class="wrap">

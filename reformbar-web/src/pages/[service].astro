@@ -57,7 +57,7 @@ const schema = [
     </div>
   </section>
 
-  {s.slug === 'reformer-pilates' && <Eversports title="Kursplan & freie Plätze" />}
+  {['reformer-pilates', 'matten-pilates', 'yoga'].includes(s.slug) && <Eversports title="Kursplan & freie Plätze" lead={`Freie Plätze sehen, ${s.name}-Kurs wählen und direkt über Eversports buchen und bezahlen.`} />}
 
   {packs.length > 0 && (
     <section class="section buy">
@@ -70,8 +70,8 @@ const schema = [
         <ul class="buy-list">
           {packs.map(([id, c]) => (
             <li>
-              <span>{c.name.replace(/^.* – /, '')}</span>
-              {c.price ? <><strong>{euro(c.price)}</strong><button type="button" class="pill" data-add={id}>In den Warenkorb <span class="arr">+</span></button></> : <em>Preis folgt – <a href="/kontakt/">anfragen</a></em>}
+              <span>{c.name.replace(/^.* – /, '')}{c.was && <small> Eröffnungspreis</small>}</span>
+              {c.price ? <><strong>{c.was && <s>{euro(c.was)}</s>} {euro(c.price)}</strong><button type="button" class="pill" data-add={id}>In den Warenkorb <span class="arr">+</span></button></> : <em>Preis folgt – <a href="/kontakt/">anfragen</a></em>}
             </li>
           ))}
         </ul>
@@ -140,6 +140,8 @@ const schema = [
   .buy-list li { display: flex; align-items: center; gap: 14px; background: #fff; border-radius: 18px; padding: 16px 18px; }
   .buy-list li span { flex: 1; font-weight: 600; }
   .buy-list li em { font-style: normal; color: var(--mute); font-size: 14px; }
+  .buy-list li strong s { color: var(--mute); font-weight: 400; margin-right: 4px; }
+  .buy-list li span small { display: block; font-weight: 400; font-size: 13px; color: var(--blue); }
   .buy-list li em a { text-decoration: underline; }
   @media (max-width: 760px) { .buy-in { grid-template-columns: 1fr; } .buy-list li { flex-wrap: wrap; } }
   .sh { display: grid; grid-template-columns: 1fr clamp(240px, 30vw, 420px); gap: 40px; align-items: end; }

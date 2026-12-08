@@ -14,7 +14,7 @@ export const site = {
   centralPhone: '0676 380 62 22',
   centralPhoneHref: '+436763806222',
   // Online-Buchung über Eversports: auf true stellen, sobald die Kurse freigegeben sind
-  bookingLive: false,
+  bookingLive: true,
   eversportsWidgetId: '203d1836-1d13-41e2-9a66-fad7f5098ab5',
   whatsapp: '436766784373', // WhatsApp über die Studio-Nummer
   email: 'studio@reformbar.at',
@@ -225,9 +225,9 @@ export const products: Product[] = [
   { slug: 'yogamatte', name: 'Yogamatte', category: 'Yoga & Matte', text: 'Unsere Reformbar-Matte in Milk Tea – 5 mm stark, mit weicher Wildleder-Optik, schwarzer, rutschfester Unterseite und eingelasertem Logo. Für Yoga, Matten-Pilates und zuhause.', image: '/img/shop/yogamatte.webp', price: '39,90 €', status: 'bald' },
   { slug: 'yoga-bloecke', name: 'Yoga-Block', category: 'Yoga & Matte', text: 'Natürlicher Kork-Block mit eingraviertem Reformbar-Logo – stabil, griffig und nachhaltig.', image: '/img/shop/yoga-bloecke.webp', price: '9,90 €', status: 'bald' },
   { slug: 'eiweisspulver', name: 'Protein Vanille', category: 'Ernährung', text: 'Reformbar Proteinpulver im 500-g-Beutel – für Regeneration und Muskelaufbau. Weitere Sorten folgen.', image: '/img/shop/eiweisspulver.webp', price: '39,90 €', status: 'bald' },
-  { slug: 'grip-socken', name: 'Grip-Socken', category: 'Reformbar Essentials', text: 'Rutschfeste Socken für sicheren Stand am Reformer – im Reformbar-Look.', image: '/img/shop/grip-socken.webp', price: 'Preis folgt', status: 'bald' },
+  { slug: 'grip-socken', name: 'Grip-Socken', category: 'Reformbar Essentials', text: 'Rutschfeste Socken für sicheren Stand am Reformer – im Reformbar-Look.', image: '/img/shop/grip-socken.webp', price: '14,90 €', status: 'bald' },
   { slug: 'trinkflasche', name: 'Trinkflasche', category: 'Reformbar Essentials', text: 'Isolierte Trinkflasche in Weiß mit königsblauem Reformbar-Logo – hält kalt und warm.', image: '/img/shop/trinkflasche.webp', price: '29,90 €', status: 'bald' },
-  { slug: 'handtuch', name: 'Handtuch', category: 'Reformbar Essentials', text: 'Weiches Sporthandtuch in Königsblau – perfekt für jede Einheit.', image: '/img/shop/handtuch.webp', price: 'Preis folgt', status: 'bald' },
+  { slug: 'handtuch', name: 'Handtuch', category: 'Reformbar Essentials', text: 'Weiches Sporthandtuch in Königsblau – perfekt für jede Einheit.', image: '/img/shop/handtuch.webp', price: '19,90 €', status: 'bald' },
   { slug: 'tasche', name: 'Leinentasche', category: 'Reformbar Essentials', text: 'Naturfarbene Baumwolltasche mit „Alles ist reformbar“-Print – für Matte, Flasche und alles, was du mitnimmst.', image: '/img/shop/tasche.webp', price: '4,90 €', status: 'bald' },
   { slug: 'gutschein', name: 'Gutschein', category: 'Geschenke', text: 'Einheiten oder Wertgutschein zum Verschenken – liebevoll verpackt.', image: '/img/shop/gutschein.webp', price: 'Wert frei wählbar', status: 'verfuegbar' },
 ];

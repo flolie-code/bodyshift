@@ -1,9 +1,9 @@
 ---
 // Warenkorb (Shop & Sessions) mit Stripe-Checkout. Buttons irgendwo auf der Seite: <button data-add="yogamatte">
-import { catalog } from '../data/catalog.mjs';
+import { catalog, shipping } from '../data/catalog.mjs';
 import { site } from '../data/site';
-const pub = Object.fromEntries(Object.entries(catalog).filter(([, c]) => c.price).map(([k, c]) => [k, { n: c.name, p: c.price }]));
-const cfg = { cat: pub, wa: site.whatsapp, phone: site.phone };
+const pub = Object.fromEntries(Object.entries(catalog).filter(([, c]) => c.price).map(([k, c]) => [k, { n: c.name, p: c.price, m: c.kind === 'merch' }]));
+const cfg = { cat: pub, wa: site.whatsapp, phone: site.phone, ship: shipping.price };
 ---
 <button type="button" class="cart-fab" data-cart-open hidden aria-label="Warenkorb öffnen">
   <svg viewBox="0 0 24 24" width="22" height="22" aria-hidden="true"><path fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" d="M5 8h14l-1.2 11.2a1 1 0 0 1-1 .8H7.2a1 1 0 0 1-1-.8L5 8Zm3 0V6.5a4 4 0 0 1 8 0V8"/></svg>
@@ -20,11 +20,16 @@ const cfg = { cat: pub, wa: site.whatsapp, phone: site.phone };
     <ul class="cart-list" data-cart-list></ul>
     <p class="cart-empty" data-cart-empty>Dein Warenkorb ist noch leer.</p>
     <div class="cart-foot">
+      <fieldset class="cart-del" data-cart-del hidden>
+        <legend>Produkte erhalten</legend>
+        <label><input type="radio" name="rb-del" value="abholung" checked /> Abholung im Studio Feldbach <b>gratis</b></label>
+        <label><input type="radio" name="rb-del" value="versand" /> Versand in Österreich <b>5,90 €</b></label>
+      </fieldset>
       <p class="cart-total">Gesamt <strong data-cart-total>0,00 €</strong></p>
       <p class="cart-msg" data-cart-msg role="status" aria-live="polite" hidden></p>
       <button type="button" class="btn cart-pay" data-cart-pay>Sicher bezahlen <span class="arr">→</span></button>
       <p class="cart-pm">Karte · Apple Pay · Google Pay · Klarna · EPS · PayPal</p>
-      <p class="cart-note">Abholung der Produkte ab Eröffnung im Studio Feldbach. Für Sessions melden wir uns zur Terminvereinbarung. Sichere Zahlung über Stripe.</p>
+      <p class="cart-note">Abholung ab Eröffnung (15. Jänner 2027) im Studio Feldbach oder Versand innerhalb Österreichs. Für Sessions melden wir uns zur Terminvereinbarung. Sichere Zahlung über Stripe.</p>
     </div>
   </aside>
 </div>
@@ -50,6 +55,8 @@ const cfg = { cat: pub, wa: site.whatsapp, phone: site.phone };
     $('[data-cart-empty]').hidden = count > 0;
     list.innerHTML = '';
     let total = 0;
+    const merch = ids.some((k) => cfg.cat[k].m);
+    $('[data-cart-del]').hidden = !merch;
     for (const id of ids) {
       const it = cfg.cat[id]; total += it.p * cart[id];
       const li = document.createElement('li');
@@ -61,9 +68,12 @@ const cfg = { cat: pub, wa: site.whatsapp, phone: site.phone };
       li.querySelector('[data-inc]')!.addEventListener('click', () => { cart[id] = Math.min(20, cart[id] + 1); save(); render(); });
       list.appendChild(li);
     }
+    if (merch && delivery() === 'versand') total += cfg.ship;
     $('[data-cart-total]').textContent = fmt(total);
     ($('[data-cart-pay]') as HTMLButtonElement).disabled = count === 0;
   };
+  function delivery() { return (document.querySelector<HTMLInputElement>('input[name="rb-del"]:checked')?.value) || 'abholung'; }
+  document.querySelectorAll('input[name="rb-del"]').forEach((r) => r.addEventListener('change', render));
   const open = () => { box.hidden = false; document.documentElement.classList.add('cart-on'); msg(''); };
   const close = () => { box.hidden = true; document.documentElement.classList.remove('cart-on'); };
 
@@ -82,11 +92,11 @@ const cfg = { cat: pub, wa: site.whatsapp, phone: site.phone };
     const btn = $('[data-cart-pay]') as HTMLButtonElement;
     btn.disabled = true; btn.textContent = 'Weiterleitung …';
     try {
-      const r = await fetch('/api/checkout', { method: 'POST', headers: { 'Content-Type': 'application/json' }, body: JSON.stringify({ items: Object.entries(cart).map(([id, qty]) => ({ id, qty })) }) });
+      const r = await fetch('/api/checkout', { method: 'POST', headers: { 'Content-Type': 'application/json' }, body: JSON.stringify({ items: Object.entries(cart).map(([id, qty]) => ({ id, qty })), delivery: delivery() }) });
       const j = await r.json().catch(() => ({}));
       if (r.ok && j.url) { window.location.href = j.url; return; }
       if (r.status === 503 || r.status === 404) {
-        const text = 'Hallo Reformbar-Team! Ich möchte bestellen: ' + Object.entries(cart).map(([id, q]) => `${q}× ${cfg.cat[id].n}`).join(', ');
+        const text = 'Hallo Reformbar-Team! Ich möchte bestellen: ' + Object.entries(cart).map(([id, q]) => `${q}× ${cfg.cat[id].n}`).join(', ') + (Object.keys(cart).some((k) => cfg.cat[k].m) ? ` (${delivery() === 'versand' ? 'Versand' : 'Abholung'})` : '');
         msg(`Die Online-Zahlung ist in Kürze verfügbar. Bis dahin reservieren wir gerne für dich – per WhatsApp oder unter ${cfg.phone}.`);
         window.open(`https://wa.me/${cfg.wa}?text=${encodeURIComponent(text)}`, '_blank', 'noopener');
       } else msg(j.error || 'Das hat leider nicht geklappt. Bitte versuch es nochmal.');
@@ -118,6 +128,12 @@ const cfg = { cat: pub, wa: site.whatsapp, phone: site.phone };
   .ci-p { text-align: right; align-self: center; font-weight: 600; }
   .cart-empty { color: var(--mute); }
   .cart-foot { margin-top: auto; padding-top: 20px; display: grid; gap: 10px; }
+  .cart-del { border: 0; display: grid; gap: 8px; font-size: 14.5px; }
+  .cart-del[hidden] { display: none; }
+  .cart-del legend { font-weight: 600; margin-bottom: 6px; }
+  .cart-del label { display: flex; align-items: center; gap: 10px; background: #fff; border-radius: 12px; padding: 10px 12px; cursor: pointer; }
+  .cart-del b { margin-left: auto; font-weight: 600; }
+  .cart-del input { accent-color: var(--blue); }
   .cart-total { display: flex; justify-content: space-between; font-size: 18px; }
   .cart-pay { justify-content: center; }
   .cart-pay:disabled { opacity: .5; }

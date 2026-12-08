@@ -74,15 +74,15 @@ const schema = [{
       </div>
       <div class="sess" id="sessions">
         <p class="eyebrow">Online kaufen</p>
-        <h2 class="display">Einheiten &amp; Blöcke</h2>
-        <p class="lead">Kauf deine Einheiten bequem online – wir melden uns danach zur Terminvereinbarung. Reformer Pilates buchst du direkt im Kursplan.</p>
+        <h2 class="display">Sessions online sichern</h2>
+        <p class="lead">Bodyforming und Beckenbodentraining zum Eröffnungspreis online kaufen – wir melden uns danach zur Terminvereinbarung. Reformer Pilates, Matten-Pilates und Yoga buchst du direkt im <a href="/buchen/">Kursplan</a>.</p>
         <div class="sess-grid">
           {sessions.map(({ sv, packs }) => (
             <div class="sess-card">
               <h3 class="display"><a href={`/${sv.slug}/`}>{sv.name}</a></h3>
               <ul>
                 {packs.map(([id, c]) => (
-                  <li><span>{c.name.replace(/^.* – /, '')}</span>{c.price ? <><strong>{euro(c.price)}</strong><button type="button" class="pill sm" data-add={id} aria-label={`${c.name} in den Warenkorb`}>+</button></> : <em>Preis folgt</em>}</li>
+                  <li><span>{c.name.replace(/^.* – /, '')}</span>{c.price ? <><strong>{c.was && <s>{euro(c.was)}</s>} {euro(c.price)}</strong><button type="button" class="pill sm" data-add={id} aria-label={`${c.name} in den Warenkorb`}>+</button></> : <em>Preis folgt</em>}</li>
                 ))}
               </ul>
             </div>
@@ -144,6 +144,8 @@ const schema = [{
   .sess-card ul { list-style: none; display: grid; gap: 10px; }
   .sess-card li { display: flex; align-items: center; gap: 10px; font-size: 15px; }
   .sess-card li span { flex: 1; }
+  .sess-card li strong s { color: var(--mute); font-weight: 400; margin-right: 4px; }
+  .sess .lead a { color: var(--blue); text-decoration: underline; }
   .sess-card li em { color: var(--mute); font-style: normal; font-size: 13.5px; }
   .pill.sm { padding: 6px 12px; }
 </style>

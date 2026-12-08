@@ -2,7 +2,7 @@
 // Zahlungsarten: Stripe zeigt automatisch alle im Stripe-Dashboard aktivierten Methoden
 // (Karte, Apple Pay, Google Pay, Klarna, EPS, PayPal, SEPA …) – daher kein payment_method_types.
 // Benötigt die Umgebungsvariable STRIPE_SECRET_KEY (im Vercel-Projekt, nie im Code).
-import { catalog, giftPromo, voucherRange } from '../src/data/catalog.mjs';
+import { catalog, giftPromo, voucherRange, shipping } from '../src/data/catalog.mjs';
 
 const SITE = 'https://reformbar.at';
 
@@ -79,8 +79,9 @@ export default async function handler(req, res) {
   try { cart = buildCart(body || {}); } catch (e) { return res.status(400).json({ error: e.message }); }
   if (!cart.items.length) return res.status(400).json({ error: 'Der Warenkorb ist leer.' });
 
+  const ship = cart.hasMerch && body?.delivery === 'versand';
   const hints = [];
-  if (cart.hasMerch) hints.push('Produkte holst du ab der Eröffnung (15. Jänner 2027) bei uns im Studio in Feldbach ab.');
+  if (cart.hasMerch) hints.push(ship ? 'Wir versenden deine Produkte innerhalb Österreichs.' : 'Produkte holst du ab der Eröffnung (15. Jänner 2027) bei uns im Studio in Feldbach ab.');
   if (cart.hasSession) hints.push('Für deine Einheiten melden wir uns zur Terminvereinbarung.');
   if (cart.note) hints.push(cart.note + '.');
 
@@ -98,9 +99,14 @@ export default async function handler(req, res) {
     metadata: {
       quelle: 'reformbar.at',
       art: body?.type === 'gift' ? 'Geschenkbox' : 'Warenkorb',
+      lieferung: cart.hasMerch ? (ship ? 'Versand' : 'Abholung im Studio') : 'keine Produkte',
       widmung: String(body?.message || '').slice(0, 450),
     },
   };
+  if (ship) {
+    params.shipping_address_collection = { allowed_countries: Object.fromEntries(shipping.countries.map((c, i) => [i, c])) };
+    params.shipping_options = { 0: { shipping_rate_data: { type: 'fixed_amount', display_name: shipping.label, fixed_amount: { amount: shipping.price, currency: 'eur' } } } };
+  }
   if (body?.type === 'gift') {
     params.custom_fields = { 0: { key: 'beschenkte', label: { type: 'custom', custom: 'Für wen ist das Geschenk? (optional)' }, type: 'text', optional: true } };
   }
