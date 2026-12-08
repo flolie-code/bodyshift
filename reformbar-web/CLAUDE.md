@@ -51,6 +51,11 @@ Antworten an Florian: auf Deutsch, kompakt und klar. Bei Unklarheiten nachfragen
 - **Bodyforming-Terminbuchung:** eingebetteter GoHighLevel/LeadConnector-Kalender, Standort Feldbach (ID `CJGUjD8shK6GGZnHJy6u`, `site.bodyformingBooking`, Komponente `BodyformingBooking.astro`). Er steht auf /bodyforming/#termin und /buchen/#bodyforming. Alle Bodyforming-Buttons führen über `bookHref()` dorthin. Florian muss im Kalender Name und Adresse auf Reformbar bzw. Ungarstraße 4 umstellen (der Kalender stammt aus dem alten Abnehmen-im-Liegen-Account).
 - Eversports-Kalender ist live (`site.bookingLive=true`, seit 08.12.2026) auf /buchen/ und den Seiten Reformer Pilates, Matten-Pilates und Yoga. Im Widget sind aktuell nur Reformer-Kurse und „Pilates Matte“ angelegt, Yoga fehlt noch in Eversports.
 
+## Gewinnspiel (temporär)
+- `/gewinnspiel/` (noindex, nicht in der Sitemap). Preise: 5× Bodyforming-Kennenlern-Behandlung, 2× 5 Einheiten Reformer Pilates, 5× Beckenboden-Sitzung, 5× Matten-Pilates-Session. Teilnahme mit Sparten-Auswahl über FormSubmit an studio@reformbar.at, Newsletter-Einwilligung optional.
+- Teilnahmeschluss 15.01.2027 (danach zeigt die Seite „beendet“), Ziehung bis 22.01., Einlösung bis 30.06.2027. Ab 31.01.2027 leitet die Seite per Script auf / weiter. Dann die Seite löschen und in vercel.json `/gewinnspiel/` → `/` umleiten (Erinnerung geplant).
+- QR-Codes: `../reformbar-brand/21_Gewinnspiel_QR/`.
+
 ## Technik & Deploy
 - Astro (statisch) im Ordner `reformbar-web`, Repo flolie-code/bodyshift, Branch `claude/stoic-lovelace-3org8t`.
 - Build: `npm run build`. Vorher `git pull --ff-only`, danach committen und pushen.
