@@ -1,0 +1,50 @@
+# Reformbar Feldbach – Website (reformbar.at)
+
+Projektgedächtnis. Diese Regeln gelten immer, auch nach einer Zusammenfassung des Chats.
+Antworten an Florian: auf Deutsch, kompakt und klar. Bei Unklarheiten nachfragen.
+
+## Marke & feste Regeln
+- „Abnehmen im Liegen“ als Marke oder Standort darf **nie** vorkommen. Das Wort „abnehmen“ allein ist erlaubt.
+- Nach außen tritt nur **„Reformbar“** auf. Die **Body Shift FLB GmbH** ist nur der Rechtsträger im Hintergrund und erscheint ausschließlich in Impressum, Datenschutz, AGB und den rechtlichen Stripe-Daten.
+- Keine persönlichen Daten (E-Mail, Name) in Anfragen an externe Dienste.
+- **Angebote sind fix**, immer in dieser Reihenfolge: Reformer Pilates → Matten-Pilates → Yoga → Bodyforming → Beckenbodentraining. 1:1 Coaching gibt es nicht mehr (/personal-coaching/ leitet per vercel.json auf / weiter).
+- „Gruppenkurse“ wird nur erwähnt (Reformer, Matten-Pilates und Yoga laufen als Gruppenkurse). Es ist kein eigenes Angebot.
+- **Beckenboden** = sitzen auf dem Beckenbodenstuhl, bekleidet, 28 Minuten, Magnetfeld. **Keine aktiven Übungen.** Nie verwechseln.
+- Bodyforming = neues Konzept (MYA-7.0-Gerät). Google-Bewertungen stehen nur auf der Bodyforming-Seite.
+- Slogan im Hero: „Kleine Gruppen. Großer Unterschied.“
+
+## Kontakt
+- Studio: 0676 6784 373 (href +436766784373). WhatsApp: 436766784373. Zentrale: 0676 380 62 22. E-Mail: studio@reformbar.at.
+- Eröffnung: **Freitag, 15. Jänner 2027**.
+- Kontaktformulare laufen über FormSubmit (studio@reformbar.at, aktiviert), mit mailto als Fallback.
+
+## Design
+- Helles Creme-Design: Hintergrund `#FAF7F1`, Flächen `#FFFDF9`, Weiß. Königsblau `#1A2DB8` nur als Akzent.
+- **Kein dreckiges Beige, kein Gelb** (auch nicht bei Fokusrahmen oder Sternen).
+- Eröffnungsbalken oben (fix, in `Base.astro`): **Königsblau**, „Eröffnung am Freitag, 15. Jänner 2027“ in hellem Creme, „· 20 % auf alle Geschenkboxen →“ in Weiß, Link auf /geschenke/.
+- Keine übertriebene Kamerafahrt. Der ScrollFilm wird nur für die Matte im Shop verwendet.
+
+## Bilder (siehe auch ../reformbar-brand/Bild-Briefing.md)
+- Look: natürlich, professionell, hochwertig, **nicht KI-artig**. Ehrliche Mimik, nur leicht angestrengt, kein Dauergrinsen.
+- Aufgeräumt: **keine Handtücher auf oder über dem Reformer**, kein Krempel am Boden (höchstens eine Trinkflasche).
+- **Bogenspiegel an der Wand montiert**, breit, mit dezentem schwarzem Rahmen. Helles, weiches Tageslicht durch Vorhänge, Stadt draußen nie sichtbar.
+- Reformer: weiß mit Mokka-/Cognac-Polstern. Männer im sportlichen Outfit mit langer Hose.
+- Bei Gruppenübungen machen alle dieselbe Übung. Pflanzen und Deko variieren, nicht überall eine Strelitzie.
+- **Higgsfield: zuerst günstige Vorschauen (1k) zeigen, 2K erst nach Freigabe.** Credits kosten ca. 2 pro 2K-Bild. Modell: nano_banana_pro.
+- Startbild aktuell: `/img/hero-reformer.webp` (Variante A mit Spiegeln). Neue Galerie-Bilder: reformer/fokus, trainer, konzentration.
+- Noch im alten Look (Freigabe offen): ältere Reformer-Galerie, Matten-Pilates, Yoga, Studio-Raum, Bodyforming.
+
+## Shop, Geschenke & Zahlung
+- Geschenkbox: Wertgutschein oder Einheiten plus Extras (Yogamatte 39,90 / Yoga-Block 9,90 / Trinkflasche 29,90 / Grip-Socken: Preis folgt). Leinentasche gratis.
+- **20 % auf den Merch ab 3 Produkten** (der Gutschein zählt als Produkt, der Gutscheinwert selbst ist nicht rabattiert).
+- **Stripe-Checkout**: `api/checkout.js` (Vercel-Funktion) mit Preiskatalog in `src/data/catalog.mjs` (Preise in Cent, `null` = „Preis folgt“). Warenkorb: `src/components/Cart.astro`. Danke-Seite: `/danke/`.
+- Ohne `STRIPE_SECRET_KEY` in Vercel antwortet die API mit 503, und der Warenkorb fällt auf WhatsApp zurück.
+- Offen: Florian legt in Stripe ein Reformbar-Konto bzw. -Branding an (öffentlicher Name „Reformbar Feldbach“, Kontoauszug „REFORMBAR FELDBACH“) und trägt einen eingeschränkten Schlüssel (nur Checkout Sessions: Schreiben) selbst in Vercel ein. Erst Test, dann Live.
+- Offen: Preise für Sessions (Matten-Pilates und Yoga: Einzel/10er; Bodyforming und Beckenboden: Einzel/5er/10er) sowie Grip-Socken und Handtuch. Offen: nur Abholung oder auch Versand.
+- Reformer Pilates wird über Eversports gebucht und bezahlt. `site.bookingLive=false` zeigt „Bald verfügbar“. Erinnerung zur Freigabe am 15.12. ist geplant.
+
+## Technik & Deploy
+- Astro (statisch) im Ordner `reformbar-web`, Repo flolie-code/bodyshift, Branch `claude/stoic-lovelace-3org8t`.
+- Build: `npm run build`. Vorher `git pull --ff-only`, danach committen und pushen.
+- Live-Deploy über Vercel-MCP `create_deployment`: teamId `team_RkJZAdQVxX0jH7NQHOiuFRdU`, project `reformbar-royal`, target `production`, gitSource `{type: github, org: flolie-code, repo: bodyshift, ref: <branch>, sha: <commit>}`. Danach mit curl auf reformbar.at prüfen.
+- Bilder als WebP (ca. 1800–2200 px breit). Bei neuen Bildern Breite und Höhe in den Daten anpassen.
