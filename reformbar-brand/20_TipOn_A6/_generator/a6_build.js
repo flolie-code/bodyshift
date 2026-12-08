@@ -40,6 +40,7 @@ html,body{-webkit-print-color-adjust:exact;print-color-adjust:exact}
 .bstack{position:absolute;left:7mm;right:7mm;top:17mm;bottom:23mm;display:flex;flex-direction:column;justify-content:space-evenly}
 .qrbox{display:grid;grid-template-columns:33mm 1fr;gap:5mm;align-items:center;background:#fff;border:.4mm solid rgba(26,45,184,.18);border-radius:4mm;padding:5.5mm 5mm}
 .qrbox .k{font-family:Montserrat;font-weight:800;font-size:11.5pt;line-height:1.25;letter-spacing:-.01em}
+.qrbox .k1q{font-family:Montserrat;font-weight:700;font-size:5pt;letter-spacing:.14em;color:#4B59C4;margin-bottom:3mm;white-space:nowrap}
 .qrbox .s{font-size:6.8pt;line-height:3.9mm;color:${TX};margin-top:2.4mm}
 .qrbox .p{font-family:Montserrat;font-weight:800;font-size:8.4pt;margin-top:2.6mm}
 .gift{display:grid;grid-template-columns:1fr 38mm;min-height:46mm;background:${BL};color:#fff;border-radius:4mm;overflow:hidden;position:relative}
@@ -67,7 +68,7 @@ const back=`<div class="page" id="back"><div class="t">
  <div class="abs" style="left:7mm;top:7mm">${plain(30)}</div>
  <div class="abs ey tr" style="right:7mm;top:9mm">DEIN STUDIO IN FELDBACH</div>
  <div class="bstack">
-  <div class="qrbox"><div>${qr}</div><div><div class="k">Sichere dir dein<br>erstes Training.</div><div class="s">Scannen, Termin wählen – oder einfach anrufen bzw. per WhatsApp schreiben.</div><div class="p tr">0676 6784 373</div></div></div>
+  <div class="qrbox"><div>${qr}</div><div><div class="k1q tr">ERÖFFNUNG · FR 15.01.2027 · 18 UHR</div><div class="k">Sei dabei &amp; sichere dir dein erstes Training.</div><div class="s">QR-Code scannen oder anrufen bzw. per WhatsApp schreiben:</div><div class="p tr">0676 6784 373</div></div></div>
   <div class="gift"><div class="tx"><div class="k1 tr">LAST-MINUTE · BIS 24.12.</div><div class="k2">Noch kein<br>Geschenk?</div><div class="k3">Gutscheine, Geschenkboxen &amp; Kombipakete – ganz nach Wunsch.<br>Im Studio oder auf reformbar.at</div></div><img src="${b64('gift.jpg','image/jpeg')}"></div>
  </div>
  <div class="badge">−20%*</div>
