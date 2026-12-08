@@ -31,10 +31,13 @@ function buildCart(body) {
     const extras = Array.isArray(body.extras) ? [...new Set(body.extras)].slice(0, 10) : [];
     const count = 1 + extras.length;
     const promo = count >= giftPromo.minItems;
-    if (v.kind === 'wert') {
+    const vNames = { wert: 'Wertgutschein', 'reformer-pilates': 'Gutschein Reformer Pilates', 'matten-pilates': 'Gutschein Matten-Pilates', yoga: 'Gutschein Yoga', bodyforming: 'Gutschein Bodyforming', beckenbodentraining: 'Gutschein Beckenbodentraining' };
+    if (v.amount !== undefined) {
+      // Gutschein aller Art als Wert in 10-€-Schritten
       const amount = Math.round(Number(v.amount));
-      if (!(amount >= voucherRange.min && amount <= voucherRange.max)) throw new Error(`Bitte einen Gutscheinwert zwischen ${voucherRange.min} und ${voucherRange.max} € angeben.`);
-      items.push(line('Reformbar Wertgutschein', amount * 100, 1, `Wert ${amount} €`));
+      if (!vNames[v.kind]) throw new Error('Unbekannter Gutschein.');
+      if (!(amount >= voucherRange.min && amount <= voucherRange.max && amount % 10 === 0)) throw new Error(`Bitte einen Gutscheinwert zwischen ${voucherRange.min} und ${voucherRange.max} € in 10-€-Schritten wählen.`);
+      items.push(line(`Reformbar ${vNames[v.kind]}`, amount * 100, 1, `Wert ${amount} €`));
     } else {
       const units = Math.round(Number(v.units));
       const single = Object.entries(catalog).find(([, c]) => c.kind === 'session' && c.service === v.kind && c.units === 1);

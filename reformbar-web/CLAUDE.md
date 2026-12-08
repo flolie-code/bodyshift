@@ -14,6 +14,7 @@ Antworten an Florian: auf Deutsch, kompakt und klar. Bei Unklarheiten nachfragen
 - Slogan im Hero: „Kleine Gruppen. Großer Unterschied.“
 
 ## Kontakt
+- Adresse: **Ungarstraße 4, 8330 Feldbach** (laut Florian, 08.12.2026; nicht „2–4“, nicht „Ungarnstraße“).
 - Studio: 0676 6784 373 (href +436766784373). WhatsApp: 436766784373. Zentrale: 0676 380 62 22. E-Mail: studio@reformbar.at.
 - Eröffnung: **Freitag, 15. Jänner 2027**.
 - Kontaktformulare laufen über FormSubmit (studio@reformbar.at, aktiviert), mit mailto als Fallback.
@@ -37,6 +38,7 @@ Antworten an Florian: auf Deutsch, kompakt und klar. Bei Unklarheiten nachfragen
 
 ## Shop, Geschenke & Zahlung
 - Geschenkbox: Wertgutschein oder Einheiten plus Extras (Yogamatte 39,90 / Yoga-Block 9,90 / Trinkflasche 29,90 / Grip-Socken 14,90). Leinentasche gratis.
+- Gutscheine aller Art (Wert, Reformer, Matten-Pilates, Yoga, Bodyforming, Beckenboden) als Betrag in 10-€-Schritten (10–500 €), online bezahlbar.
 - **20 % auf den Merch ab 3 Produkten** (der Gutschein zählt als Produkt, der Gutscheinwert selbst ist nicht rabattiert).
 - **Stripe-Checkout**: `api/checkout.js` (Vercel-Funktion) mit Preiskatalog in `src/data/catalog.mjs` (Preise in Cent, `null` = „Preis folgt“). Warenkorb: `src/components/Cart.astro`. Danke-Seite: `/danke/`.
 - **Stripe ist LIVE** (seit 08.12.2026): eingeschränkter Live-Schlüssel als `STRIPE_SECRET_KEY` (sensitive, Production + Preview) im Vercel-Projekt. Den Schlüsselwert nie in Code, Commits oder Dateien schreiben. Ohne Schlüssel antwortet die API mit 503, und der Warenkorb fällt auf WhatsApp zurück.

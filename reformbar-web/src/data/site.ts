@@ -6,7 +6,7 @@ export const site = {
   tagline: 'Dein Studio in Feldbach für Reformer Pilates, Matten-Pilates, Yoga, Bodyforming & Beckenbodentraining',
   city: 'Feldbach',
   region: 'Steiermark',
-  street: 'Ungarstraße 2–4',
+  street: 'Ungarstraße 4',
   zip: '8330',
   // Hauptnummer = Studio direkt; Zentrale als Zusatz
   phone: '0676 6784 373',
