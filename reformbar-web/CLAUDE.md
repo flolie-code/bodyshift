@@ -21,6 +21,7 @@ Antworten an Florian: auf Deutsch, kompakt und klar. Bei Unklarheiten nachfragen
 ## Design
 - Helles Creme-Design: Hintergrund `#FAF7F1`, Flächen `#FFFDF9`, Weiß. Königsblau `#1A2DB8` nur als Akzent.
 - **Kein dreckiges Beige, kein Gelb** (auch nicht bei Fokusrahmen oder Sternen).
+- Gilt auch für Drucksorten (Flyer, Tip-on-Card, Poster in `../reformbar-brand/`): Creme als Hauptfarbe, Blau nur für Schrift/Linien/kleine Akzente, keine großen blauen Flächen. Gleichmäßige Abstände, nicht überladen, Bild mit weichem Verlauf in den Creme-Hintergrund.
 - Eröffnungsbalken oben (fix, in `Base.astro`): **Königsblau**, „Eröffnung am Freitag, 15. Jänner 2027“ in hellem Creme, „· 20 % auf alle Geschenkboxen →“ in Weiß, Link auf /geschenke/.
 - Keine übertriebene Kamerafahrt. Der ScrollFilm wird nur für die Matte im Shop verwendet.
 
