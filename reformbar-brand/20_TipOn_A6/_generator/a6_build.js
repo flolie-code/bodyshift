@@ -68,11 +68,11 @@ const back=`<div class="page" id="back"><div class="t">
  <div class="abs ey tr" style="right:7mm;top:9mm">DEIN STUDIO IN FELDBACH</div>
  <div class="bstack">
   <div class="qrbox"><div>${qr}</div><div><div class="k">Sichere dir dein<br>erstes Training.</div><div class="s">Scannen, Termin wählen – oder einfach anrufen bzw. per WhatsApp schreiben.</div><div class="p tr">0676 6784 373</div></div></div>
-  <div class="gift"><div class="tx"><div class="k1 tr">WEIHNACHTEN 2026</div><div class="k2">Schenk<br>Bewegung.</div><div class="k3">Gutscheine &amp; Geschenkboxen – im Studio oder auf reformbar.at</div></div><img src="${b64('gift.jpg','image/jpeg')}"></div>
+  <div class="gift"><div class="tx"><div class="k1 tr">LAST-MINUTE · BIS 24.12.</div><div class="k2">Noch kein<br>Geschenk?</div><div class="k3">Gutscheine, Geschenkboxen &amp; Kombipakete – ganz nach Wunsch.<br>Im Studio oder auf reformbar.at</div></div><img src="${b64('gift.jpg','image/jpeg')}"></div>
  </div>
  <div class="badge">−20%*</div>
  <div class="foot"><div><div class="a tr">reformbar.at</div><div class="b tr">studio@reformbar.at</div></div><div style="text-align:right"><div class="a tr">Ungarstraße 2–4</div><div class="b tr">8330 Feldbach</div></div></div>
- <div class="fn tr">* Eröffnungsangebot bis Weihnachten: 20 % auf Merch in der Geschenkbox ab 3 Produkten, nicht auf Wertgutscheine.</div>
+ <div class="fn tr">* Eröffnungsangebot bis 24.12.: 20 % auf Merch in der Geschenkbox ab 3 Produkten, nicht auf Wertgutscheine.</div>
 </div></div>`;
 const html=`<!doctype html><html><head><meta charset="utf-8"><style>${css}</style></head><body>${front}${back}</body></html>`;
 (async()=>{const br=await chromium.launch();const p=await br.newPage();
