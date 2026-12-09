@@ -9,7 +9,7 @@ const QD='/opt/node22/lib/node_modules/npm/node_modules/qrcode-terminal/vendor/Q
 const qrSvg=(url,col)=>{const q=new QR(-1,EC.M);q.addData(url);q.make();const n=q.getModuleCount();let r='';
  for(let y=0;y<n;y++)for(let x=0;x<n;x++)if(q.isDark(y,x))r+=`<rect x="${x}" y="${y}" width="1.03" height="1.03"/>`;
  return `<svg viewBox="0 0 ${n} ${n}" style="width:100%;display:block"><g fill="${col}">${r}</g></svg>`;};
-const URL_WEB='https://reformbar.at', URL_GW='https://reformbar.at/gewinnspiel/';
+const URL_WEB='https://reformbar.at/buchen/?utm_source=flyer&utm_medium=a5', URL_GW='https://reformbar.at/gewinnspiel/?utm_source=flyer&utm_medium=a5';
 const s1=58/8368,X0=8,CAP1=9,cap1=1000*s1,rt1=CAP1+cap1+.32*cap1;
 const claim=w=>`<svg viewBox="6 6 62 26" style="width:${w}mm;display:block;overflow:visible"><image href="${b64('alles_ist_kontur.png','image/png')}" x="6" y="6" width="64" height="12"/><g transform="translate(${X0-523*s1} ${rt1-733.5*s1}) scale(${s1})">${logo}</g></svg>`;
 const plain=w=>`<svg viewBox="523 523 8368 1609" style="width:${w}mm;display:block">${logo}</svg>`;
@@ -44,7 +44,8 @@ html,body{-webkit-print-color-adjust:exact;print-color-adjust:exact}
 .num{width:7mm;height:7mm;border-radius:50%;background:${BL};color:#fff;display:flex;align-items:center;justify-content:center;font-family:Montserrat;font-weight:800;font-size:8.4pt}
 .step b{font-family:Montserrat;font-weight:800;font-size:9pt;letter-spacing:-.01em;line-height:1.2}
 .step span{font-size:6.9pt;line-height:3.7mm;color:${TX}}
-.prize{font-family:Montserrat;font-weight:800;font-size:12.5pt;letter-spacing:-.02em;margin:-1mm 0 4.6mm}
+.prize{font-family:Montserrat;font-weight:800;font-size:12.5pt;letter-spacing:-.02em;margin:-1mm 0 0}
+.psub{font-family:Montserrat;font-weight:700;font-size:8.4pt;margin:2.6mm 0 4.6mm;color:#4B59C4}
 .exp3{display:grid;grid-template-columns:repeat(3,1fr);gap:4.6mm}.exp3>div{border-left:.6mm solid ${BL};padding-left:3mm;display:flex;flex-direction:column;gap:2.2mm}.exp3 b{font-family:Montserrat;font-weight:800;font-size:8pt;white-space:nowrap}.exp3 span{font-size:7pt;color:${TX}}
 .exp{display:flex;flex-direction:column;gap:3.4mm}
 .exp div{display:flex;align-items:baseline;gap:3mm;font-size:8.6pt;color:${TX}}
@@ -76,24 +77,24 @@ const front=`<div class="page" id="front"><img class="fimg" id="fimg" src="${b64
    <div class="of"><span class="n tr">05</span><div><b class="tr">Beckenbodentraining</b><span>28 Minuten entspannt im Sitzen.</span></div></div>
    <div class="of"><span class="n tr">+</span><div><b class="tr">Gruppenkurse</b><span>Reformer, Matte &amp; Yoga in kleinen Gruppen.</span></div></div>
   </div>
-  <div class="gw"><div><div class="e tr">GEWINNSPIEL ZUR ERÖFFNUNG</div><div class="k tr">Gewinne einen 10er-Block Reformer Pilates!</div><div class="s tr">Scannen &amp; bis 15. Jänner mitmachen – Details auf der Rückseite.</div></div><div>${qrSvg(URL_GW,BL)}</div></div>
+  <div class="gw"><div><div class="e tr">GEWINNSPIEL ZUR ERÖFFNUNG</div><div class="k tr">10er-Block Reformer Pilates &amp; 10er-Block Bodyforming gewinnen!</div><div class="s tr">+ viele weitere Preise. Scannen &amp; bis 15. Jänner mitmachen.</div></div><div>${qrSvg(URL_GW,BL)}</div></div>
  </div>
 </div>`;
 const back=`<div class="page" id="back">
  <div class="abs" style="left:13mm;top:13mm">${claim(50)}</div>
  <div class="abs" style="right:13mm;top:15mm;text-align:right"><div class="ey tr" style="font-size:5.6pt">ERÖFFNUNG</div><div class="h1 tr" style="font-size:5.4mm;margin-top:3mm;letter-spacing:-.02em">15.01.2027</div><div class="ey tr" style="font-size:5.6pt;margin-top:3mm">18 UHR</div></div>
  <div class="stack" style="top:44mm;bottom:12mm;justify-content:space-between">
-  <div class="sec"><div class="ey tr">GEWINNSPIEL ZUR ERÖFFNUNG</div><div class="prize tr">10er-Block Reformer Pilates gewinnen</div>
+  <div class="sec"><div class="ey tr">GEWINNSPIEL ZUR ERÖFFNUNG</div><div class="prize tr">10er-Block Reformer Pilates &amp; 10er-Block Bodyforming</div><div class="psub tr">+ viele weitere Preise</div>
    <div class="steps">
     <div class="step"><div class="num">1</div><b>QR-Code<br>scannen</b><span>Auf der Vorderseite oder reformbar.at/gewinnspiel</span></div>
     <div class="step"><div class="num">2</div><b>Bis 15. Jänner<br>eintragen</b><span>Name und Kontakt angeben – fertig.</span></div>
     <div class="step"><div class="num">3</div><b>Gewinn bis<br>31. Jänner</b><span>Wir verlosen und benachrichtigen die Gewinner:innen.</span></div>
    </div></div>
   <div class="sec"><div class="ey tr">DAS ERWARTET DICH AM 15. JÄNNER</div>
-   <div class="exp3"><div><b class="tr">Studio kennenlernen</b><span class="tr">Reformer ausprobieren</span></div><div><b class="tr">Eröffnungsangebote</b><span class="tr">nur an diesem Abend</span></div><div><b class="tr">Getränke &amp; Schmankerl</b><span class="tr">feier mit uns</span></div></div></div>
+   <div class="exp3"><div><b class="tr">Studio kennenlernen</b><span class="tr">Reformer ausprobieren</span></div><div><b class="tr">Eröffnungsangebote</b><span class="tr">Spezialpreise auf alle regulären Preise</span></div><div><b class="tr">Getränke &amp; Schmankerl</b><span class="tr">feier mit uns</span></div></div></div>
   <div class="xmas"><div class="tx"><div class="e tr">WEIHNACHTSGESCHENKE · BIS 24.12.</div><div class="k">Schenk Bewegung<br>zu Weihnachten.</div><div class="s">Gutscheine &amp; Geschenkboxen – ganz nach Wunsch zusammengestellt. Im Studio oder auf reformbar.at/geschenke</div></div><img src="${b64('gift.jpg','image/jpeg')}"></div>
-  <div><div class="foot"><div><div class="f0 tr">TELEFON &amp; WHATSAPP</div><div class="f1 tr">0676 6784 373</div><div class="f2 tr">studio@reformbar.at</div></div><div><div class="f0 tr">ONLINE</div><div class="f1 tr">reformbar.at</div><div class="f2 tr">@reformbar_studio</div></div><div><div class="f0 tr">STUDIO</div><div class="f1 tr">Ungarstraße 4</div><div class="f2 tr">8330 Feldbach</div></div><div class="fqr"><div class="q">${qrSvg(URL_WEB,BL)}</div><div class="l tr">WEBSITE</div></div></div>
-   <div class="fn tr">Teilnahme ohne Kaufverpflichtung bis 15.01.2027. Ziehung bis 31.01.2027, Benachrichtigung per E-Mail oder Telefon. Teilnahmebedingungen auf reformbar.at/gewinnspiel.</div></div>
+  <div><div class="foot"><div><div class="f0 tr">TELEFON &amp; WHATSAPP</div><div class="f1 tr">0676 6784 373</div><div class="f2 tr">studio@reformbar.at</div></div><div><div class="f0 tr">ONLINE</div><div class="f1 tr">reformbar.at</div><div class="f2 tr">@reformbar_studio</div></div><div><div class="f0 tr">STUDIO</div><div class="f1 tr">Ungarstraße 4</div><div class="f2 tr">8330 Feldbach</div></div><div class="fqr"><div class="q">${qrSvg(URL_WEB,BL)}</div><div class="l tr">BUCHEN</div></div></div>
+   <div class="fn tr">Teilnahme ohne Kaufverpflichtung bis 15.01.2027. Ziehung bis 31.01.2027, Benachrichtigung per E-Mail oder Telefon. Teilnahmebedingungen auf reformbar.at/gewinnspiel. Medieninhaber: Body Shift FLB GmbH, Ungarstraße 4, 8330 Feldbach.</div></div>
  </div>
 </div>`;
 const html=`<!doctype html><html><head><meta charset="utf-8"><style>${css}</style></head><body>${front}${back}</body></html>`;

@@ -7,7 +7,7 @@ const FONTS=F('m600.ttf','Montserrat',600)+F('m700.ttf','Montserrat',700)+F('m80
 const logo=fs.readFileSync(path.join(B,'01_Hauptlogo/SVG_Vektor/reformbar_hauptlogo_blau.svg'),'utf8').replace(/<\?xml[^>]*>/,'').replace(/<title>.*?<\/title>/,'').replace(/<svg [^>]*>/,'').replace('</svg>','');
 // QR
 const QD='/opt/node22/lib/node_modules/npm/node_modules/qrcode-terminal/vendor/QRCode';const QR=require(QD),EC=require(QD+'/QRErrorCorrectLevel');
-const q=new QR(-1,EC.M);q.addData('https://reformbar.at');q.make();const n=q.getModuleCount();let r='';
+const q=new QR(-1,EC.M);q.addData('https://reformbar.at/buchen/?utm_source=kleinezeitung&utm_medium=tipon');q.make();const n=q.getModuleCount();let r='';
 for(let y=0;y<n;y++)for(let x=0;x<n;x++)if(q.isDark(y,x))r+=`<rect x="${x}" y="${y}" width="1.03" height="1.03"/>`;
 const qr=`<svg viewBox="-1 -1 ${n+2} ${n+2}" style="width:100%;display:block"><g fill="#1A2DB8">${r}</g></svg>`;
 // Claim-Logo (gleiche Geometrie wie A5, als Block skaliert)
@@ -43,6 +43,19 @@ html,body{-webkit-print-color-adjust:exact;print-color-adjust:exact}
 .more i{width:.8mm;height:.8mm;border-radius:50%;background:#8C95DD;display:inline-block}
 .dots{display:flex;justify-content:space-between;align-items:center;font-family:Montserrat;font-weight:700;font-size:5.6pt;white-space:nowrap;border-top:.25mm solid #CCCEE8;padding-top:3.4mm}
 /* Rückseite */
+.vc{position:relative;background:#fff;border-radius:3mm;border:.35mm solid rgba(26,45,184,.25);display:flex;align-items:stretch;padding:5mm 0}
+.vc:before,.vc:after{content:"";position:absolute;left:38mm;width:5mm;height:5mm;margin-left:-2.5mm;border-radius:50%;background:${CR};border:.35mm solid rgba(26,45,184,.25)}
+.vc:before{top:-2.8mm;clip-path:inset(50% 0 0 0)}.vc:after{bottom:-2.8mm;clip-path:inset(0 0 50% 0)}
+.vl{width:38mm;padding:0 3mm 0 5mm;border-right:.35mm dashed rgba(26,45,184,.35);display:flex;flex-direction:column;justify-content:center}
+.vr{flex:1;padding:0 4.6mm;display:flex;flex-direction:column;justify-content:center;gap:2.6mm}
+.vbig{font-family:Montserrat;font-weight:800;font-size:27pt;letter-spacing:-.04em;line-height:1}
+.vsub{font-family:Montserrat;font-weight:800;font-size:7.4pt;line-height:1.25}
+.vt{font-size:6pt;line-height:1.45;color:${TX}}
+.vs{font-family:Montserrat;font-weight:800;font-size:6.6pt;line-height:1.3}
+.gw{display:flex;justify-content:space-between;align-items:center;gap:4mm;border-top:.25mm solid #CCCEE8;padding-top:3.4mm}
+.gw .t{font-family:Montserrat;font-weight:800;font-size:7.4pt;line-height:1.3}
+.gw .u{font-size:6pt;color:${TX};margin-top:1.6mm}
+
 .k{font-family:Montserrat;font-weight:800;font-size:13pt;line-height:1.18;letter-spacing:-.02em}
 .s{font-size:7pt;line-height:4mm;color:${TX}}
 .ph{font-family:Montserrat;font-weight:800;font-size:12pt;letter-spacing:-.01em}
@@ -63,7 +76,7 @@ html,body{-webkit-print-color-adjust:exact;print-color-adjust:exact}
 const qrBlock=label=>`<div class="qrp"><div class="q">${qr}</div><div class="l tr">${label}</div></div>`;
 const front=`<div class="page" id="front"><img class="fimg" id="fimg" src="${b64('front_img.png','image/png')}">
  <div class="abs" style="left:9mm;top:9mm;background:rgba(250,247,241,.94);border-radius:2.4mm;padding:2.6mm 3mm">${plain(30)}</div>
- ${qrBlock('ERSTES TRAINING SICHERN')}
+ ${qrBlock('ANGEBOT WÄHLEN')}
  <div class="stack" id="fs" style="bottom:9mm;gap:5.4mm">
   <div><div class="ey tr">WIR LADEN DICH EIN</div><div class="h1 tr" id="fh" style="font-size:10.4mm;margin-top:4mm">NEUERÖFFNUNG</div><div class="h1 tr" style="font-size:5.6mm;margin-top:3mm;letter-spacing:-.02em">IN FELDBACH</div></div>
   <div style="display:flex;flex-direction:column;gap:3.4mm"><div class="pill tr">FREITAG<i></i>15. JÄNNER 2027<i></i>18 UHR</div><div class="adr">${pin(BL)}<span class="tr">Ungarstraße 4 · 8330 Feldbach</span></div></div>
@@ -75,14 +88,14 @@ const front=`<div class="page" id="front"><img class="fimg" id="fimg" src="${b64
 </div>`;
 const back=`<div class="page" id="back">
  <div class="abs" style="left:10mm;top:11mm">${claim(44)}</div>
- ${qrBlock('WEBSITE &amp; TERMINE')}
+ ${qrBlock('ANGEBOT WÄHLEN')}
  <div class="stack" style="top:44mm;bottom:8mm;justify-content:space-between">
-  <div><div class="ey tr" style="font-size:5.2pt;letter-spacing:.2em">ERÖFFNUNG · 15. JÄNNER 2027 · 18 UHR</div><div class="k" style="margin-top:3.6mm">Sei dabei &amp; sichere dir dein<br>erstes Reformer-Training!</div>
-   <div style="display:flex;align-items:baseline;gap:3mm;margin-top:4mm"><span class="s tr">Anrufen oder per WhatsApp:</span><span class="ph tr">0676 6784 373</span></div></div>
-  <div class="gz"><img src="${b64('gift2.jpg','image/jpeg')}"><div class="badge">−20%*</div>
-   <div class="ticket"><div class="e tr">LAST-MINUTE · BIS 24.12.</div><div class="tk">Noch ein<br>Geschenk gesucht?</div><div class="ts">Gutscheine, Geschenkboxen &amp; Kombipakete – ganz nach Wunsch.</div></div></div>
-  <div><div class="fgrid"><div><div class="f0 tr">STUDIO</div><div class="f1 tr">Ungarstraße 4</div><div class="f2 tr">8330 Feldbach</div></div><div><div class="f0 tr">KONTAKT</div><div class="f1 tr">0676 6784 373</div><div class="f2 tr">studio@reformbar.at</div></div><div><div class="f0 tr">ONLINE</div><div class="f1 tr">reformbar.at</div><div class="f2 tr">Termine &amp; Geschenke</div></div></div>
-  <div class="fn tr">* Eröffnungsangebot bis 24.12.: 20 % auf Merch in der Geschenkbox ab 3 Produkten, nicht auf Wertgutscheine.</div></div>
+  <div><div class="ey tr" style="font-size:5.2pt;letter-spacing:.2em">ERÖFFNUNG · FR 15. JÄNNER 2027 · 18 UHR</div><div class="k" style="margin-top:3.6mm">Wir eröffnen – mit Spezial&shy;preisen auf alle regulären Preise.</div></div>
+  <div class="vc"><div class="vl"><div class="ey tr" style="font-size:4.8pt;letter-spacing:.22em">GUTSCHEIN</div><div class="vbig tr" style="margin-top:3.4mm">−25%</div><div class="vsub" style="margin-top:2.6mm">auf deine<br>erste Einheit</div></div>
+   <div class="vr"><div class="vt">Reformer Pilates, Matten-Pilates, Yoga, Bodyforming oder Beckenbodentraining – du wählst.</div><div class="vs">Einfach diese Karte im Studio abgeben.</div></div></div>
+  <div class="gw"><div><div class="f0 tr">GEWINNSPIEL ZUR ERÖFFNUNG</div><div class="t">10er-Block Reformer Pilates &amp; 10er-Block Bodyforming + viele weitere Preise</div><div class="u tr">Mitmachen bis 15.01.2027 auf reformbar.at/gewinnspiel</div></div></div>
+  <div><div class="fgrid"><div><div class="f0 tr">STUDIO</div><div class="f1 tr">Ungarstraße 4</div><div class="f2 tr">8330 Feldbach</div></div><div><div class="f0 tr">TELEFON &amp; WHATSAPP</div><div class="f1 tr">0676 6784 373</div><div class="f2 tr">studio@reformbar.at</div></div><div><div class="f0 tr">ONLINE</div><div class="f1 tr">reformbar.at</div><div class="f2 tr">@reformbar_studio</div></div></div>
+  <div class="fn">Gutschein: 25 % auf den regulären Preis einer Einheit nach Wahl, gültig bis 28.02.2027, nur gegen Abgabe dieser Karte, 1× pro Person, nicht mit anderen Aktionen kombinierbar, keine Barablöse. Gewinnspiel ohne Kaufverpflichtung, Teilnahmebedingungen auf reformbar.at/gewinnspiel. Medieninhaber: Body Shift FLB GmbH, Ungarstraße 4, 8330 Feldbach.</div></div>
  </div>
 </div>`;
 const html=`<!doctype html><html><head><meta charset="utf-8"><style>${css}</style></head><body>${front}${back}</body></html>`;
