@@ -22,7 +22,9 @@ html,body{-webkit-print-color-adjust:exact;print-color-adjust:exact}
 .ey{font-family:Montserrat;font-weight:700;font-size:5.2pt;letter-spacing:.26em}
 .h1{font-family:Montserrat;font-weight:800;letter-spacing:-.04em;line-height:1}
 .stack{position:absolute;left:10mm;right:10mm;display:flex;flex-direction:column}
-.logo{position:absolute;left:8mm;top:8mm;background:rgba(250,247,241,.92);border-radius:2.4mm;padding:2.6mm 3.2mm}
+.logo{position:absolute;left:8mm;top:8mm;background:rgba(250,247,241,.68);border-radius:2.4mm;padding:2.6mm 3.2mm}
+.qrp{position:absolute;right:8mm;top:8mm;width:20mm;display:flex;flex-direction:column;align-items:center;background:rgba(250,247,241,.68);border-radius:2.4mm;padding:1.8mm 1.6mm 2.2mm}
+.qrp .q{width:16.8mm}.qrp .l{font-family:Montserrat;font-weight:800;font-size:3.7pt;letter-spacing:.06em;margin-top:1.7mm;text-align:center;white-space:nowrap}
 /* Vorderseite */
 .fimg{position:absolute;left:0;top:0;width:111mm}
 .pill{display:flex;align-items:center;justify-content:center;gap:4mm;border:.45mm solid ${BL};border-radius:5mm;height:7.6mm;font-family:Montserrat;font-weight:800;font-size:7.6pt;white-space:nowrap}
@@ -58,6 +60,7 @@ html,body{-webkit-print-color-adjust:exact;print-color-adjust:exact}
 const O=(n,t,d,c='')=>`<div class="of ${c}"><span class="n tr">${n}</span><div><b class="tr">${t}</b><span>${d}</span></div></div>`;
 const front=`<div class="page" id="front"><img class="fimg" id="fimg" src="${b64('front_img.png','image/png')}">
  <div class="logo">${plain(30)}</div>
+ <div class="qrp"><div class="q">${qrSvg(URL_WEB,BL)}</div><div class="l tr">WEBSITE &amp; TERMINE</div></div>
  <div class="stack" id="fs" style="bottom:9mm;gap:5mm">
   <div><div class="ey tr">WIR LADEN DICH EIN</div><div class="h1 tr" style="font-size:10.2mm;margin-top:3.8mm">NEUERÖFFNUNG</div><div class="h1 tr" style="font-size:5.6mm;margin-top:2.8mm;letter-spacing:-.02em">IN FELDBACH</div></div>
   <div><div class="pill tr">FREITAG<i></i>15. JÄNNER 2027<i></i>18 UHR</div><div class="adr tr">Ungarstraße 4 · 8330 Feldbach</div></div>
