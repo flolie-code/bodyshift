@@ -44,7 +44,8 @@ html,body{-webkit-print-color-adjust:exact;print-color-adjust:exact}
 .xmas .tx{padding:4mm 3.6mm 4mm 4.6mm;display:flex;flex-direction:column;justify-content:center}
 .xmas img{width:40mm;height:44mm;object-fit:cover;object-position:35% 55%;display:block}
 .ph{display:flex;align-items:baseline;justify-content:space-between;border-top:.25mm solid ${LINE};padding-top:3.6mm}
-.foot{display:grid;grid-template-columns:1fr 1.3fr 1fr;gap:3mm;margin-top:3.6mm}
+.foot{display:grid;grid-template-columns:1fr 1.4fr 15mm;gap:3mm;margin-top:3.6mm;align-items:end}
+.fq{display:flex;flex-direction:column;align-items:center}.fq .q{width:15mm}.fq .l{font-family:Montserrat;font-weight:800;font-size:3.8pt;letter-spacing:.08em;margin-top:1.5mm;white-space:nowrap}
 .f0{font-family:Montserrat;font-weight:700;font-size:4.2pt;letter-spacing:.2em;color:${SOFT};margin-bottom:1.8mm}
 .f1{font-family:Montserrat;font-weight:800;font-size:6.6pt}.f2{font-size:5.4pt;color:${TX};margin-top:1.6mm}
 .fn{font-size:4pt;line-height:1.4;color:#8a857c;margin-top:2.8mm}
@@ -52,7 +53,7 @@ html,body{-webkit-print-color-adjust:exact;print-color-adjust:exact}
 const front=`<div class="page" id="front"><img class="fimg" id="fimg" src="${b64('front_img.png','image/png')}">
  <div class="logo">${plain(30)}</div>
  <div class="qrp"><div class="q">${qrSvg(URL_WEB,BL)}</div><div class="l tr">JETZT BUCHEN</div></div>
- <div class="badge" id="badge"><div class="p tr">−25%</div><div class="t">AUF ALLE<br>PROBESESSIONS</div></div>
+ <div class="badge" id="badge"><div class="p tr">−25%</div><div class="t">AUF ALLE<br>PROBEEINHEITEN</div></div>
  <div class="stack" id="fs" style="bottom:9mm;gap:5mm">
   <div><div class="h1 tr" style="font-size:10.2mm">NEUERÖFFNUNG</div><div class="h1 tr" style="font-size:5.6mm;margin-top:2.8mm;letter-spacing:-.02em">IN FELDBACH</div></div>
   <div class="pill tr">FREITAG<i></i>15. JÄNNER 2027<i></i>18 UHR</div>
@@ -66,8 +67,8 @@ const back=`<div class="page" id="back">
   <div class="card gw"><div><div class="e tr">GEWINNSPIEL ZUR ERÖFFNUNG</div><div class="k" style="font-size:8.6pt">10er-Blöcke Reformer Pilates &amp; Bodyforming gewinnen</div><div class="s">+ viele weitere Preise · mitmachen bis 15.01.</div></div><div>${qrSvg(URL_GW,BL)}</div></div>
   <div class="card xmas"><div class="tx"><div class="e tr">GUTSCHEINE &amp; GESCHENKE</div><div class="k">Schenk<br>Bewegung.</div><div class="s">Gutscheine &amp; individuell zusammengestellte Geschenkboxen – im Studio erhältlich.</div></div><img src="${b64('gift2.jpg','image/jpeg')}"></div>
   <div><div class="ph"><div class="ey tr" style="font-size:4.6pt;color:${SOFT}">ANRUF &amp; WHATSAPP</div><div class="h1 tr" style="font-size:5mm;letter-spacing:-.01em">0676 6784 373</div></div>
-   <div class="foot"><div><div class="f0 tr">STUDIO</div><div class="f1 tr">Ungarstraße 4</div><div class="f2 tr">8330 Feldbach</div></div><div><div class="f0 tr">E-MAIL</div><div class="f1 tr">studio@reformbar.at</div><div class="f2 tr">Fragen &amp; Anmeldung</div></div><div><div class="f0 tr">ONLINE</div><div class="f1 tr">reformbar.at</div><div class="f2 tr">@reformbar_studio</div></div></div>
-   <div class="fn">−25 % auf den regulären Preis aller Probesessions bei Abgabe dieser Karte im Studio, gültig bis 28.02.2027, nicht mit anderen Aktionen kombinierbar, keine Barablöse. Gewinnspiel ohne Kaufverpflichtung, Bedingungen auf reformbar.at/gewinnspiel. Medieninhaber: Body Shift FLB GmbH, Ungarstraße 4, 8330 Feldbach.</div></div>
+   <div class="foot"><div><div class="f0 tr">STUDIO</div><div class="f1 tr">Ungarstraße 4</div><div class="f2 tr">8330 Feldbach</div></div><div><div class="f0 tr">KONTAKT</div><div class="f1 tr">studio@reformbar.at</div><div class="f2 tr">@reformbar_studio</div></div><div class="fq"><div class="q">${qrSvg(URL_WEB,BL)}</div><div class="l tr">REFORMBAR.AT</div></div></div>
+   <div class="fn">−25 % auf den regulären Preis aller Probeeinheiten bei Abgabe dieser Karte im Studio, gültig bis 28.02.2027, nicht mit anderen Aktionen kombinierbar, keine Barablöse. Gewinnspiel ohne Kaufverpflichtung, Bedingungen auf reformbar.at/gewinnspiel. Medieninhaber: Body Shift FLB GmbH, Ungarstraße 4, 8330 Feldbach.</div></div>
  </div>
 </div>`;
 const html=`<!doctype html><html><head><meta charset="utf-8"><style>${css}</style></head><body>${front}${back}</body></html>`;
