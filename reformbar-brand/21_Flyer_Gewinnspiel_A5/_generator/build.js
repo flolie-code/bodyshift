@@ -74,7 +74,7 @@ const front=`<div class="page" id="front"><img class="fimg" id="fimg" src="${b64
    <div class="of"><span class="n tr">03</span><div><b class="tr">Yoga</b><span>Beweglichkeit, Atem &amp; Ruhe.</span></div></div>
    <div class="of"><span class="n tr">04</span><div><b class="tr">Bodyforming</b><span>Formen &amp; Abnehmen mit moderner Technologie.</span></div></div>
    <div class="of"><span class="n tr">05</span><div><b class="tr">Beckenbodentraining</b><span>28 Minuten entspannt im Sitzen.</span></div></div>
-   <div class="of"><span class="n tr">→</span><div><b class="tr">Gruppenkurse</b><span>Reformer, Matte &amp; Yoga in kleinen Gruppen.</span></div></div>
+   <div class="of"><span class="n tr">+</span><div><b class="tr">Gruppenkurse</b><span>Reformer, Matte &amp; Yoga in kleinen Gruppen.</span></div></div>
   </div>
   <div class="gw"><div><div class="e tr">GEWINNSPIEL ZUR ERÖFFNUNG</div><div class="k tr">Gewinne einen 10er-Block Reformer Pilates!</div><div class="s tr">Scannen &amp; bis 15. Jänner mitmachen – Details auf der Rückseite.</div></div><div>${qrSvg(URL_GW,BL)}</div></div>
  </div>
