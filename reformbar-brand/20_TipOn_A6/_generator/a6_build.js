@@ -29,14 +29,14 @@ html,body{-webkit-print-color-adjust:exact;print-color-adjust:exact}
 .fimg{position:absolute;left:0;top:0;width:111mm}
 .pill{display:flex;align-items:center;justify-content:center;gap:4mm;border:.45mm solid ${BL};border-radius:5mm;height:7.6mm;font-family:Montserrat;font-weight:800;font-size:7.6pt;white-space:nowrap}
 .pill i,.ol i{width:.8mm;height:.8mm;border-radius:50%;background:#AEB6F0;display:inline-block}
-.ol{display:flex;flex-wrap:wrap;justify-content:center;align-items:center;gap:2.4mm 2.6mm;font-family:Montserrat;font-weight:700;font-size:6.4pt;white-space:nowrap;border-top:.25mm solid ${LINE};padding-top:3.6mm}
+.ol{display:flex;flex-wrap:wrap;justify-content:center;align-items:center;gap:2.4mm 2.6mm;font-family:Montserrat;font-weight:700;font-size:6.8pt;white-space:nowrap;border-top:.25mm solid ${LINE};padding-top:3.6mm}
 .badge{position:absolute;right:8mm;width:27mm;height:27mm;border-radius:50%;background:#fff;border:.7mm solid ${BL};transform:rotate(-8deg);display:flex;flex-direction:column;align-items:center;justify-content:center;text-align:center;z-index:3}
-.badge .p{font-family:Montserrat;font-weight:800;font-size:17pt;letter-spacing:-.04em;line-height:1}
-.badge .t{font-family:Montserrat;font-weight:800;font-size:4.6pt;letter-spacing:.08em;line-height:1.35;margin-top:1.4mm}
+.badge .p{font-family:Montserrat;font-weight:800;font-size:19pt;letter-spacing:-.04em;line-height:1}
+.badge .t{font-family:Montserrat;font-weight:800;font-size:5pt;letter-spacing:.08em;line-height:1.35;margin-top:2mm}
 .badge .u{font-size:4pt;color:${TX};margin-top:1mm;line-height:1.3}
 /* Rückseite */
 .card{background:#fff;border-radius:3.4mm}
-.gw{display:grid;grid-template-columns:1fr 17mm;gap:4mm;align-items:center;padding:4mm 4mm 4mm 4.6mm}
+.gw{display:grid;grid-template-columns:1fr 14mm;gap:4mm;align-items:center;padding:3.4mm 3.6mm 3.4mm 4.6mm}
 .e{font-family:Montserrat;font-weight:700;font-size:4.6pt;letter-spacing:.2em;color:${SOFT}}
 .k{font-family:Montserrat;font-weight:800;font-size:10.6pt;letter-spacing:-.02em;line-height:1.16;margin-top:2.4mm}
 .s{font-size:5.8pt;line-height:3.1mm;color:${TX};margin-top:2mm}
@@ -51,10 +51,10 @@ html,body{-webkit-print-color-adjust:exact;print-color-adjust:exact}
 `;
 const front=`<div class="page" id="front"><img class="fimg" id="fimg" src="${b64('front_img.png','image/png')}">
  <div class="logo">${plain(30)}</div>
- <div class="qrp"><div class="q">${qrSvg(URL_WEB,BL)}</div><div class="l tr">PROBESESSION BUCHEN</div></div>
- <div class="badge" id="badge"><div class="p tr">−25%</div><div class="t">AUF ALLE<br>PROBESESSIONS</div><div class="u">Karte im Studio abgeben</div></div>
+ <div class="qrp"><div class="q">${qrSvg(URL_WEB,BL)}</div><div class="l tr">JETZT BUCHEN</div></div>
+ <div class="badge" id="badge"><div class="p tr">−25%</div><div class="t">AUF ALLE<br>PROBESESSIONS</div></div>
  <div class="stack" id="fs" style="bottom:9mm;gap:5mm">
-  <div><div class="ey tr">WIR LADEN DICH EIN</div><div class="h1 tr" style="font-size:10.2mm;margin-top:3.8mm">NEUERÖFFNUNG</div><div class="h1 tr" style="font-size:5.6mm;margin-top:2.8mm;letter-spacing:-.02em">IN FELDBACH</div></div>
+  <div><div class="h1 tr" style="font-size:10.2mm">NEUERÖFFNUNG</div><div class="h1 tr" style="font-size:5.6mm;margin-top:2.8mm;letter-spacing:-.02em">IN FELDBACH</div></div>
   <div class="pill tr">FREITAG<i></i>15. JÄNNER 2027<i></i>18 UHR</div>
   <div class="ol"><span class="tr">Reformer Pilates</span><i></i><span class="tr">Matten-Pilates</span><i></i><span class="tr">Bodyforming</span><i></i><span class="tr">Beckenbodentraining</span><i></i><span class="tr">Yoga</span><i></i><span class="tr">Gruppenkurse &amp; 1:1</span></div>
  </div>
@@ -63,8 +63,8 @@ const back=`<div class="page" id="back">
  <div class="abs" style="left:10mm;top:11mm">${claim(40)}</div>
  <div class="abs" style="right:10mm;top:12.6mm;text-align:right"><div class="ey tr" style="font-size:4.6pt">ERÖFFNUNG</div><div class="h1 tr" style="font-size:4.4mm;margin-top:2.4mm;letter-spacing:-.02em">15.01.2027</div><div class="ey tr" style="font-size:4.6pt;margin-top:2.4mm">18 UHR</div></div>
  <div class="stack" style="top:30mm;bottom:8mm;justify-content:space-between">
-  <div class="card gw"><div><div class="e tr">GEWINNSPIEL ZUR ERÖFFNUNG</div><div class="k">10er-Block Reformer Pilates &amp; 10er-Block Bodyforming gewinnen</div><div class="s">+ viele weitere Preise. QR scannen &amp; bis 15.01.2027 mitmachen.</div></div><div>${qrSvg(URL_GW,BL)}</div></div>
-  <div class="card xmas"><div class="tx"><div class="e tr">GUTSCHEINE &amp; GESCHENKE</div><div class="k">Schenk<br>Bewegung.</div><div class="s">Gutscheine &amp; individuell zusammengestellte Geschenkboxen – im Studio oder auf reformbar.at</div></div><img src="${b64('gift2.jpg','image/jpeg')}"></div>
+  <div class="card gw"><div><div class="e tr">GEWINNSPIEL ZUR ERÖFFNUNG</div><div class="k" style="font-size:8.6pt">10er-Blöcke Reformer Pilates &amp; Bodyforming gewinnen</div><div class="s">+ viele weitere Preise · mitmachen bis 15.01.</div></div><div>${qrSvg(URL_GW,BL)}</div></div>
+  <div class="card xmas"><div class="tx"><div class="e tr">GUTSCHEINE &amp; GESCHENKE</div><div class="k">Schenk<br>Bewegung.</div><div class="s">Gutscheine &amp; individuell zusammengestellte Geschenkboxen – im Studio erhältlich.</div></div><img src="${b64('gift2.jpg','image/jpeg')}"></div>
   <div><div class="ph"><div class="ey tr" style="font-size:4.6pt;color:${SOFT}">ANRUF &amp; WHATSAPP</div><div class="h1 tr" style="font-size:5mm;letter-spacing:-.01em">0676 6784 373</div></div>
    <div class="foot"><div><div class="f0 tr">STUDIO</div><div class="f1 tr">Ungarstraße 4</div><div class="f2 tr">8330 Feldbach</div></div><div><div class="f0 tr">E-MAIL</div><div class="f1 tr">studio@reformbar.at</div><div class="f2 tr">Fragen &amp; Anmeldung</div></div><div><div class="f0 tr">ONLINE</div><div class="f1 tr">reformbar.at</div><div class="f2 tr">@reformbar_studio</div></div></div>
    <div class="fn">−25 % auf den regulären Preis aller Probesessions bei Abgabe dieser Karte im Studio, gültig bis 28.02.2027, nicht mit anderen Aktionen kombinierbar, keine Barablöse. Gewinnspiel ohne Kaufverpflichtung, Bedingungen auf reformbar.at/gewinnspiel. Medieninhaber: Body Shift FLB GmbH, Ungarstraße 4, 8330 Feldbach.</div></div>
