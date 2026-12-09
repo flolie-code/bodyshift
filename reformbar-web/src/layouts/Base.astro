@@ -145,9 +145,8 @@ const year = new Date().getFullYear();
             </div>
             <div>
               <p class="eyebrow">Kontakt</p>
-              <span>Reformbar<br />{site.street}<br />{site.zip} {site.city}</span>
-              <a href={`tel:${site.phoneHref}`}>Studio Feldbach: {site.phone}</a>
-              <a href={`tel:${site.centralPhoneHref}`}>Zentrale: {site.centralPhone}</a>
+              <span>Reformbar Studio<br />{site.street}<br />{site.zip} {site.city}</span>
+              <a href={`tel:${site.phoneHref}`}>Telefonnummer: <span style="white-space:nowrap">{site.phone}</span></a>
               <a href={`mailto:${site.email}`}>{site.email}</a>
             </div>
           </div>

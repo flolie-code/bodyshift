@@ -46,7 +46,7 @@ const formEndpoint = `https://formsubmit.co/ajax/${site.email}`;
 
       <aside class="kt-side">
         <a class="kt-card blue" href={`tel:${site.phoneHref}`} data-reveal data-tilt>
-          <span class="eyebrow">Studio direkt</span><strong class="display">{site.phone}</strong><span class="arr">→</span>
+          <span class="eyebrow">Telefonnummer</span><strong class="display">{site.phone}</strong><span class="arr">→</span>
         </a>
         <a class="kt-card" href={`https://wa.me/${site.whatsapp}`} target="_blank" rel="noopener" data-reveal data-tilt style="--d:.07s">
           <span class="eyebrow">WhatsApp</span><strong class="display">Nachricht senden</strong><span class="arr">→</span>
@@ -54,14 +54,13 @@ const formEndpoint = `https://formsubmit.co/ajax/${site.email}`;
         <a class="kt-card sand" href={`mailto:${site.email}`} data-reveal data-tilt style="--d:.14s">
           <span class="eyebrow">E-Mail</span><strong class="display">{site.email}</strong><span class="arr">→</span>
         </a>
-        <p class="central">Zentrale: <a href={`tel:${site.centralPhoneHref}`}>{site.centralPhone}</a></p>
       </aside>
     </div>
 
     <div class="wrap kt-info">
       <div data-reveal>
         <h2 class="display">Studio</h2>
-        <p>Reformbar<br />{site.street}<br />{site.zip} {site.city}<br />Steiermark, Österreich</p>
+        <p>Reformbar Studio<br />{site.street}<br />{site.zip} {site.city}<br />Steiermark, Österreich</p>
       </div>
       <div data-reveal>
         <h2 class="display">Zeiten</h2>
@@ -140,8 +139,6 @@ const formEndpoint = `https://formsubmit.co/ajax/${site.email}`;
   .kt-card.sand strong { font-size: clamp(17px, 1.5vw, 22px); word-break: keep-all; }
   .kt-card .arr { font-size: 22px; transition: transform 0.4s var(--ease); }
   .kt-card:hover .arr { transform: translateX(8px); }
-  .central { font-size: 13px; color: var(--mute); padding: 0 6px; }
-  .central a { color: var(--blue); text-decoration: underline; text-underline-offset: 3px; }
   .kt-info { display: grid; grid-template-columns: repeat(3, 1fr); gap: 18px; margin-top: clamp(48px, 6vw, 80px); }
   .kt-info h2 { color: var(--blue); font-size: 26px; margin-bottom: 12px; }
   .kt-info p { color: #3d3a35; }
