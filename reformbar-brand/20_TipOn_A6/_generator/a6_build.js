@@ -28,18 +28,26 @@ html,body{-webkit-print-color-adjust:exact;print-color-adjust:exact}
 .qrp .q{width:20mm}
 .qrp .l{font-family:Montserrat;font-weight:800;font-size:4pt;letter-spacing:.06em;margin-top:1.8mm;text-align:center;line-height:1.4;white-space:nowrap}
 /* Vorderseite */
-.fimg{position:absolute;left:0;top:0;width:111mm;object-fit:cover;object-position:35% 100%}
+.fimg{position:absolute;left:0;top:0;width:111mm;height:auto}
 .stack{position:absolute;left:10mm;right:10mm;display:flex;flex-direction:column}
 .pill{display:flex;align-items:center;justify-content:center;gap:4.6mm;border:.45mm solid ${BL};border-radius:5mm;height:8.4mm;font-family:Montserrat;font-weight:800;font-size:8.4pt;white-space:nowrap}
 .pill i,.dots i{width:.9mm;height:.9mm;border-radius:50%;background:#8C95DD;display:inline-block}
 .adr{display:flex;align-items:center;justify-content:center;gap:1.4mm;font-family:Montserrat;font-weight:600;font-size:7pt}
+.offer{border-top:.25mm solid #CCCEE8;padding-top:4.2mm;display:flex;flex-direction:column;gap:4mm}
+.feat{border-left:.7mm solid ${BL};padding-left:3.6mm}
+.fe{font-family:Montserrat;font-weight:700;font-size:4.6pt;letter-spacing:.24em;color:#4B59C4}
+.ft{font-family:Montserrat;font-weight:800;font-size:13.5pt;letter-spacing:-.02em;margin-top:2.4mm}
+.fd{font-size:6.6pt;line-height:1.4;color:${TX};margin-top:2.4mm}
+.more{display:flex;align-items:center;justify-content:space-between;font-family:Montserrat;font-weight:700;font-size:5.6pt;white-space:nowrap}
+.more .mh{font-size:4.4pt;letter-spacing:.2em;color:#4B59C4}
+.more i{width:.8mm;height:.8mm;border-radius:50%;background:#8C95DD;display:inline-block}
 .dots{display:flex;justify-content:space-between;align-items:center;font-family:Montserrat;font-weight:700;font-size:5.6pt;white-space:nowrap;border-top:.25mm solid #CCCEE8;padding-top:3.4mm}
 /* Rückseite */
 .k{font-family:Montserrat;font-weight:800;font-size:13pt;line-height:1.18;letter-spacing:-.02em}
 .s{font-size:7pt;line-height:4mm;color:${TX}}
 .ph{font-family:Montserrat;font-weight:800;font-size:12pt;letter-spacing:-.01em}
 .gz{position:relative;height:36mm}
-.gz img{position:absolute;right:0;top:0;width:50mm;height:36mm;object-fit:cover;object-position:45% 55%;border-radius:4mm}
+.gz img{position:absolute;right:0;top:0;width:50mm;height:36mm;object-fit:cover;object-position:40% 60%;border-radius:4mm}
 .ticket{position:absolute;left:0;top:5mm;width:52mm;background:#fff;border-radius:2.6mm;transform:rotate(-4deg);border:.35mm solid rgba(26,45,184,.25);padding:4.6mm 4.4mm 4.2mm;z-index:2}
 .ticket:before,.ticket:after{content:"";position:absolute;top:50%;width:4mm;height:4mm;margin-top:-2mm;border-radius:50%;background:${CR};border:.35mm solid rgba(26,45,184,.25)}
 .ticket:before{left:-2.2mm;clip-path:inset(0 0 0 50%)}.ticket:after{right:-2.2mm;clip-path:inset(0 50% 0 0)}
@@ -58,19 +66,22 @@ const front=`<div class="page" id="front"><img class="fimg" id="fimg" src="${b64
  ${qrBlock('ERSTES TRAINING SICHERN')}
  <div class="stack" id="fs" style="bottom:9mm;gap:5.4mm">
   <div><div class="ey tr">WIR LADEN DICH EIN</div><div class="h1 tr" id="fh" style="font-size:10.4mm;margin-top:4mm">NEUERÖFFNUNG</div><div class="h1 tr" style="font-size:5.6mm;margin-top:3mm;letter-spacing:-.02em">IN FELDBACH</div></div>
-  <div style="display:flex;flex-direction:column;gap:3.4mm"><div class="pill tr">FREITAG<i></i>15. JÄNNER 2027<i></i>18 UHR</div><div class="adr">${pin(BL)}<span class="tr">Ungarstraße 2–4 · 8330 Feldbach</span></div></div>
-  <div class="dots"><span>Reformer Pilates</span><i></i><span>Matten-Pilates</span><i></i><span>Yoga</span><i></i><span>Bodyforming</span><i></i><span>Beckenboden</span></div>
+  <div style="display:flex;flex-direction:column;gap:3.4mm"><div class="pill tr">FREITAG<i></i>15. JÄNNER 2027<i></i>18 UHR</div><div class="adr">${pin(BL)}<span class="tr">Ungarstraße 4 · 8330 Feldbach</span></div></div>
+  <div class="offer">
+   <div class="feat"><div class="fe tr">UNSER HERZSTÜCK</div><div class="ft tr">Reformer Pilates</div><div class="fd tr">Ganzkörpertraining in kleinen Gruppen – für jedes Level.</div></div>
+   <div class="more"><span class="mh tr">AUSSERDEM</span><span class="tr">Matten-Pilates</span><i></i><span class="tr">Yoga</span><i></i><span class="tr">Bodyforming</span><i></i><span class="tr">Beckenbodentraining</span></div>
+  </div>
  </div>
 </div>`;
 const back=`<div class="page" id="back">
  <div class="abs" style="left:10mm;top:11mm">${claim(44)}</div>
  ${qrBlock('WEBSITE &amp; TERMINE')}
  <div class="stack" style="top:44mm;bottom:8mm;justify-content:space-between">
-  <div><div class="ey tr" style="font-size:5.2pt;letter-spacing:.2em">ERÖFFNUNG · 15. JÄNNER 2027 · 18 UHR</div><div class="k" style="margin-top:3.6mm">Sei dabei &amp; sichere dir<br>dein erstes Training!</div>
+  <div><div class="ey tr" style="font-size:5.2pt;letter-spacing:.2em">ERÖFFNUNG · 15. JÄNNER 2027 · 18 UHR</div><div class="k" style="margin-top:3.6mm">Sei dabei &amp; sichere dir dein<br>erstes Reformer-Training!</div>
    <div style="display:flex;align-items:baseline;gap:3mm;margin-top:4mm"><span class="s tr">Anrufen oder per WhatsApp:</span><span class="ph tr">0676 6784 373</span></div></div>
-  <div class="gz"><img src="${b64('gift.jpg','image/jpeg')}"><div class="badge">−20%*</div>
+  <div class="gz"><img src="${b64('gift2.jpg','image/jpeg')}"><div class="badge">−20%*</div>
    <div class="ticket"><div class="e tr">LAST-MINUTE · BIS 24.12.</div><div class="tk">Noch ein<br>Geschenk gesucht?</div><div class="ts">Gutscheine, Geschenkboxen &amp; Kombipakete – ganz nach Wunsch.</div></div></div>
-  <div><div class="fgrid"><div><div class="f0 tr">STUDIO</div><div class="f1 tr">Ungarstraße 2–4</div><div class="f2 tr">8330 Feldbach</div></div><div><div class="f0 tr">KONTAKT</div><div class="f1 tr">0676 6784 373</div><div class="f2 tr">studio@reformbar.at</div></div><div><div class="f0 tr">ONLINE</div><div class="f1 tr">reformbar.at</div><div class="f2 tr">Termine &amp; Geschenke</div></div></div>
+  <div><div class="fgrid"><div><div class="f0 tr">STUDIO</div><div class="f1 tr">Ungarstraße 4</div><div class="f2 tr">8330 Feldbach</div></div><div><div class="f0 tr">KONTAKT</div><div class="f1 tr">0676 6784 373</div><div class="f2 tr">studio@reformbar.at</div></div><div><div class="f0 tr">ONLINE</div><div class="f1 tr">reformbar.at</div><div class="f2 tr">Termine &amp; Geschenke</div></div></div>
   <div class="fn tr">* Eröffnungsangebot bis 24.12.: 20 % auf Merch in der Geschenkbox ab 3 Produkten, nicht auf Wertgutscheine.</div></div>
  </div>
 </div>`;
@@ -78,7 +89,7 @@ const html=`<!doctype html><html><head><meta charset="utf-8"><style>${css}</styl
 (async()=>{const br=await chromium.launch();const p=await br.newPage();
  await p.setContent(html,{waitUntil:'load'});await p.evaluate(()=>document.fonts.ready);
  await p.evaluate(()=>{const mm=v=>v*96/25.4;const fh=document.getElementById('fs').getBoundingClientRect(),pg=document.getElementById('front').getBoundingClientRect(),im=document.getElementById('fimg');
-  im.style.height=(fh.top-pg.top+mm(8))+'px';});
+  /* Bild: natürliches Format, oben angesetzt */});
  fs.writeFileSync(path.join(G,'a6.html'),await p.content());
  await p.pdf({path:path.join(OUT,'Reformbar_TipOn-Card_A6_beidseitig_DRUCK_3mm-Beschnitt.pdf'),width:'111mm',height:'154mm',printBackground:true});
  const v=await br.newPage({deviceScaleFactor:1240/(105/25.4*96)});await v.setContent(await p.content(),{waitUntil:'load'});await v.evaluate(()=>document.fonts.ready);
