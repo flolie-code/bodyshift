@@ -142,6 +142,7 @@ const year = new Date().getFullYear();
               <a href="/geschenke/">Geschenke</a>
               <a href="/buchen/">Termin buchen</a>
               <a href="/kontakt/">Kontakt</a>
+              <a href="/gewinnspiel/" data-until="2027-01-15T23:59:59+01:00">Gewinnspiel</a>
             </div>
             <div>
               <p class="eyebrow">Kontakt</p>
@@ -165,6 +166,10 @@ const year = new Date().getFullYear();
 
     {!hideCta && <a href="/buchen/" class="btn mobile-cta" data-mobile-cta>Termin buchen <span class="arr">→</span></a>}
 
+    <script is:inline>
+      // Zeitlich begrenzte Elemente (z. B. Gewinnspiel) nach Ablauf ausblenden
+      document.querySelectorAll('[data-until]').forEach(function (e) { if (Date.now() > Date.parse(e.getAttribute('data-until'))) e.remove(); });
+    </script>
     <script>
       // Navigation: Zustand beim Scrollen
       const nav = document.querySelector<HTMLElement>('[data-nav]')!;

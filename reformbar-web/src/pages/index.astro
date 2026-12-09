@@ -52,6 +52,20 @@ const schema = [
     </div>
   </section>
 
+  <!-- Gewinnspiel-Teaser: verschwindet automatisch nach Teilnahmeschluss (data-until) -->
+  <section class="gwt-sec" data-until="2027-01-15T23:59:59+01:00" aria-labelledby="gwt-h">
+    <div class="wrap">
+      <a class="gwt" href="/gewinnspiel/" data-reveal>
+        <div>
+          <p class="eyebrow">Gewinnspiel zur Eröffnung</p>
+          <h2 class="display gwt-h" id="gwt-h">Gewinne einen 10er-Block</h2>
+          <p class="gwt-t">Reformer Pilates oder Bodyforming – und 10 weitere Preise. Mitmachen bis 15. Jänner.</p>
+        </div>
+        <span class="btn">Jetzt mitmachen <span class="arr">→</span></span>
+      </a>
+    </div>
+  </section>
+
   <section class="about" aria-labelledby="about-h">
     <div class="wrap about-in">
       <div class="about-pics">
@@ -207,6 +221,12 @@ const schema = [
     .step-list { grid-template-columns: 1fr; gap: 12px; }
     .cta-btns .btn { width: 100%; }
   }
+  .gwt-sec { padding: 0 0 clamp(56px, 7vw, 96px); }
+  .gwt { display: flex; align-items: center; justify-content: space-between; gap: 24px 40px; flex-wrap: wrap; background: #fff; border-radius: 28px; padding: clamp(26px, 4vw, 48px); box-shadow: 0 40px 80px -60px rgba(16, 28, 133, 0.45); color: inherit; text-decoration: none; }
+  .gwt .eyebrow { margin-bottom: 12px; }
+  .gwt-h { font-size: clamp(28px, 4vw, 44px); color: var(--blue); }
+  .gwt-t { margin-top: 10px; color: #3d3a35; max-width: 560px; }
+  @media (max-width: 560px) { .gwt .btn { width: 100%; justify-content: center; } }
   .lounge { background: #fff; }
   .lounge-in { display: grid; grid-template-columns: 1.15fr 1fr; gap: clamp(32px, 6vw, 96px); align-items: center; }
   .lounge .eyebrow { color: var(--blue); margin-bottom: 14px; }
