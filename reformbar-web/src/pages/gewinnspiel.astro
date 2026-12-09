@@ -11,7 +11,7 @@ const mainPrizes = [
   { t: 'Reformer Pilates', d: '10 Einheiten' },
   { t: 'Bodyforming', d: '10 Einheiten' },
 ];
-const morePrizes = ['3× Bodyforming-Session', '3× Beckenboden-Sitzung', '3× Matten-Pilates-Session'];
+const morePrizes = ['2× Reformer-Pilates-Einheit', '2× Matten-Pilates-Einheit', '2× Yoga-Einheit', '2× Bodyforming-Behandlung', '2× Beckenboden-Sitzung'];
 const cfg = { url: `https://formsubmit.co/ajax/${site.email}`, end: END_ENTRY, remove: REMOVE };
 ---
 <Base
@@ -23,7 +23,7 @@ const cfg = { url: `https://formsubmit.co/ajax/${site.email}`, end: END_ENTRY, r
     <div class="wrap">
       <p class="eyebrow" style="margin-bottom:22px">Gewinnspiel zur Eröffnung</p>
       <h1 class="display gw-h">Dein Platz an der <Bar class="ib" /></h1>
-      <p class="lead gw-lead">Zur Eröffnung am <strong>15. Jänner 2027</strong> verlosen wir 11 Preise. Eintragen und gewinnen.</p>
+      <p class="lead gw-lead">Zur Eröffnung am <strong>15. Jänner 2027</strong> verlosen wir 12 Preise. Eintragen und gewinnen.</p>
     </div>
   </section>
 
@@ -78,7 +78,7 @@ const cfg = { url: `https://formsubmit.co/ajax/${site.email}`, end: END_ENTRY, r
           <li>Veranstalterin des Gewinnspiels ist die Reformbar Feldbach, {site.street}, {site.zip} {site.city} (Betreiberin siehe <a href="/impressum/">Impressum</a>).</li>
           <li>Teilnahmeberechtigt sind Personen ab 18 Jahren mit Wohnsitz in Österreich. Die Teilnahme ist kostenlos und nicht an einen Kauf gebunden. Pro Person ist eine Teilnahme möglich.</li>
           <li>Teilnahmeschluss ist der 15. Jänner 2027, 23:59 Uhr. Die Teilnahme erfolgt über das Formular auf dieser Seite.</li>
-          <li>Verlost werden: 1× 10er-Block Reformer Pilates, 1× 10er-Block Bodyforming, 3× Bodyforming-Session, 3× Beckenboden-Sitzung und 3× Matten-Pilates-Session. Die Preise werden unter den Teilnehmenden verlost, die sich für die jeweilige Sparte interessieren. Eine Person kann höchstens einen Preis gewinnen.</li>
+          <li>Verlost werden: 1× 10er-Block Reformer Pilates, 1× 10er-Block Bodyforming, je 2× eine Einheit Reformer Pilates, Matten-Pilates und Yoga, 2× eine Bodyforming-Behandlung und 2× eine Beckenboden-Sitzung. Die Preise werden unter den Teilnehmenden verlost, die sich für die jeweilige Sparte interessieren. Eine Person kann höchstens einen Preis gewinnen.</li>
           <li>Die Ziehung und Bekanntgabe erfolgt bis 31. Jänner 2027 (nicht vor Ort). Die Gewinner:innen werden per E-Mail oder Telefon benachrichtigt. Meldet sich eine Gewinnerin oder ein Gewinner nicht innerhalb von 14 Tagen, wird der Preis neu verlost.</li>
           <li>Die Preise sind bis 30. Juni 2027 nach Terminvereinbarung im Studio einlösbar, nicht übertragbar und nicht in bar ablösbar.</li>
           <li>Die angegebenen Daten verwenden wir ausschließlich zur Durchführung des Gewinnspiels und löschen sie nach dessen Abwicklung – außer du hast freiwillig in den Erhalt von Neuigkeiten eingewilligt. Details in der <a href="/datenschutz/">Datenschutzerklärung</a>.</li>
@@ -135,7 +135,8 @@ const cfg = { url: `https://formsubmit.co/ajax/${site.email}`, end: END_ENTRY, r
   .gw-lab { margin-bottom: 16px; }
   .gw-more { margin: 18px 0 clamp(40px, 5vw, 64px); font-size: 15.5px; color: #3d3a35; }
   .gw-more strong { color: var(--blue); }
-  .gw-more span { display: inline-block; white-space: nowrap; margin-right: 14px; }
+  .gw-more strong { display: block; margin-bottom: 6px; }
+  .gw-more span { display: block; line-height: 1.7; }
   .gw-prizes { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 16px; max-width: 880px; }
   .gw-p { background: #fff; border-radius: 24px; padding: 26px 22px; display: grid; gap: 4px; box-shadow: 0 30px 60px -50px rgba(16, 28, 133, 0.45); }
   .gw-n { font-size: clamp(40px, 5vw, 64px); color: var(--blue); line-height: 1; margin-bottom: 8px; }
