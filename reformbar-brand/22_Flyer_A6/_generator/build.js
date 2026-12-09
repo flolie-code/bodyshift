@@ -68,10 +68,10 @@ const front=`<div class="page" id="front"><img class="fimg" id="fimg" src="${b64
   <div class="offers">
    ${O('01','Reformer Pilates','Ganzkörpertraining in kleinen Gruppen.')}
    ${O('02','Matten-Pilates','Starke Mitte, bessere Haltung.')}
-   ${O('03','Yoga','Beweglichkeit, Atem &amp; Ruhe.')}
-   ${O('04','Bodyforming','Formen &amp; Abnehmen mit Technologie.')}
-   ${O('05','Beckenbodentraining','28 Minuten entspannt im Sitzen.')}
-   ${O('06','Gruppenkurse','Reformer, Matte &amp; Yoga in kleinen Gruppen.')}
+   ${O('03','Bodyforming','Formen &amp; Abnehmen mit Technologie.')}
+   ${O('04','Beckenbodentraining','28 Minuten entspannt im Sitzen.')}
+   ${O('05','Yoga','Beweglichkeit, Atem &amp; Ruhe.')}
+   ${O('06','Gruppenkurse &amp; 1:1','Auch für Feiern &amp; Events buchbar.')}
   </div></div>
  </div>
 </div>`;
