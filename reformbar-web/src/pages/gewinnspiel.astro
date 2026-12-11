@@ -12,7 +12,7 @@ const mainPrizes = [
   { t: 'Bodyforming', d: '10 Einheiten' },
 ];
 const morePrizes = ['2× Reformer-Pilates-Einheit', '2× Matten-Pilates-Einheit', '2× Yoga-Einheit', '2× Bodyforming-Behandlung', '2× Beckenboden-Sitzung'];
-const cfg = { url: `https://formsubmit.co/ajax/${site.email}`, end: END_ENTRY, remove: REMOVE };
+const cfg = { url: `https://formsubmit.co/ajax/${site.email}`, sheet: site.gewinnspielSheet, end: END_ENTRY, remove: REMOVE };
 ---
 <Base
   title="Gewinnspiel zur Eröffnung | Reformbar Feldbach"
@@ -115,6 +115,11 @@ const cfg = { url: `https://formsubmit.co/ajax/${site.email}`, end: END_ENTRY, r
       Sparten: sparten.join(', '), Newsletter: news ? 'JA – Einwilligung erteilt' : 'nein',
       _replyto: val('email'), _subject: 'Gewinnspiel-Teilnahme – Reformbar Eröffnung', _template: 'table', _captcha: 'false', _honey: val('_honey'),
     };
+    // Zusätzlich direkt ins Google Sheet (läuft parallel, blockiert die Teilnahme nicht)
+    if (cfg.sheet && !val('_honey')) {
+      fetch(cfg.sheet, { method: 'POST', mode: 'no-cors', headers: { 'Content-Type': 'text/plain' },
+        body: JSON.stringify({ name: val('name'), email: val('email'), tel: val('tel'), sparten: sparten.join(', '), news }) }).catch(() => {});
+    }
     try {
       const r = await fetch(cfg.url, { method: 'POST', headers: { 'Content-Type': 'application/json', Accept: 'application/json' }, body: JSON.stringify(body) });
       const j = await r.json().catch(() => ({}));
