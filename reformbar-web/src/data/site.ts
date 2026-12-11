@@ -16,7 +16,7 @@ export const site = {
   // Online-Buchung über Eversports: auf true stellen, sobald die Kurse freigegeben sind
   bookingLive: true,
   // Gewinnspiel: Web-App-URL des Google-Apps-Scripts (tools/gewinnspiel-sheet.gs), schreibt Teilnahmen ins Sheet. Leer = aus.
-  gewinnspielSheet: '',
+  gewinnspielSheet: 'https://script.google.com/macros/s/AKfycbyTdV7B9e59izKdqqzczSNTPkP9EwJIa_rELIVNfzJIUNu7gNj9xHABNohcxgqziyPf/exec',
   eversportsWidgetId: '203d1836-1d13-41e2-9a66-fad7f5098ab5',
   // Bodyforming: Online-Terminbuchung über den Kalender (GoHighLevel/LeadConnector, Standort Feldbach)
   bodyformingBooking: 'https://api.leadconnectorhq.com/widget/booking/CJGUjD8shK6GGZnHJy6u',
