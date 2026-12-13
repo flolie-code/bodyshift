@@ -8,7 +8,7 @@ export const catalog = {
   yogamatte: { name: 'Reformbar Yogamatte', price: 3990, kind: 'merch' },
   'yoga-bloecke': { name: 'Yoga-Block aus Kork', price: 990, kind: 'merch' },
   eiweisspulver: { name: 'Reformbar Protein Vanille', price: 3990, kind: 'merch' },
-  trinkflasche: { name: 'Reformbar Trinkflasche', price: 2990, kind: 'merch' },
+  trinkflasche: { name: 'Reformbar Trinkflasche', price: 2490, kind: 'merch' },
   tasche: { name: 'Reformbar Leinentasche', price: 490, kind: 'merch' },
   'grip-socken': { name: 'Reformer-Pilates-Socken', price: 1490, kind: 'merch' },
   handtuch: { name: 'Reformbar Handtuch', price: null, kind: 'merch' }, // 19,90 € – wird erst bestellt, dann price: 1990
