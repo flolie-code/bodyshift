@@ -80,10 +80,10 @@ export const services: Service[] = [
     calendar: true,
     image: '/img/studio/reformer-klasse.webp',
     gallery: [
-      { src: '/img/studio/reformer-klasse.webp', alt: 'Reformer-Kleingruppe bei der gleichen Übung in der Reformbar Feldbach', w: 1014, h: 1517 },
-      { src: '/img/studio/reformer-box.webp', alt: 'Reformer mit Sitzbox im Studio der Reformbar', w: 1070, h: 1600 },
-      { src: '/img/studio/spiegel-lounge.webp', alt: 'Reformer vor den Bogenspiegeln, im Spiegel die Lounge', w: 922, h: 1380 },
-      { src: '/img/studio/flasche-hand.webp', alt: 'Reformbar-Trinkflasche im Reformer-Raum', w: 1070, h: 1600 },
+      { src: '/img/studio/gruppe-reformer.webp', alt: 'Reformer-Kleingruppe bei der gleichen Übung in der Reformbar Feldbach', w: 1080, h: 1616 },
+      { src: '/img/studio/trainerin.webp', alt: 'Trainerin korrigiert eine Teilnehmerin am Reformer', w: 1080, h: 1616 },
+      { src: '/img/studio/gruppe-stehend.webp', alt: 'Gruppe bei der gleichen Übung im Stand auf dem Reformer', w: 1080, h: 1616 },
+      { src: '/img/studio/zubehoer.webp', alt: 'Pilates-Ring und Hanteln auf dem Reformer', w: 1080, h: 1616 },
     ],
     seoTitle: 'Reformer Pilates Feldbach – Kleingruppen',
     seoDescription:
