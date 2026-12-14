@@ -117,7 +117,7 @@ const cfg = { url: `https://formsubmit.co/ajax/${site.email}`, sheet: site.gewin
     };
     // Zusätzlich direkt ins Google Sheet (läuft parallel, blockiert die Teilnahme nicht)
     if (cfg.sheet && !val('_honey')) {
-      fetch(cfg.sheet, { method: 'POST', mode: 'no-cors', headers: { 'Content-Type': 'text/plain' },
+      fetch('/api/gewinnspiel', { method: 'POST', headers: { 'Content-Type': 'application/json' }, keepalive: true,
         body: JSON.stringify({ name: val('name'), email: val('email'), tel: val('tel'), sparten: sparten.join(', '), news }) }).catch(() => {});
     }
     try {
