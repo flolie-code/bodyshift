@@ -15,7 +15,7 @@ export default async function handler(req, res) {
   if (!payload.name || !/^\S+@\S+\.\S+$/.test(payload.email)) return res.status(400).json({ error: 'bad' });
   let result = 'error';
   try {
-    const r = await fetch(SHEET_URL, { method: 'POST', headers: { 'Content-Type': 'text/plain' }, body: JSON.stringify(payload), redirect: 'follow' });
+    const r = await fetch(SHEET_URL, { method: 'POST', headers: { 'Content-Type': 'text/plain' }, body: JSON.stringify({ ...payload, tel: payload.tel ? "'" + payload.tel : '' }), redirect: 'follow' });
     const text = (await r.text()).trim();
     if (['ok', 'dup'].includes(text)) result = text;
     else console.error('gewinnspiel sheet', r.status, text.slice(0, 300));
