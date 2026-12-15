@@ -110,23 +110,14 @@ const cfg = { url: `https://formsubmit.co/ajax/${site.email}`, sheet: site.gewin
     const btn = form.querySelector<HTMLButtonElement>('[data-send]')!;
     btn.disabled = true; btn.textContent = 'Wird gesendet …';
     const news = (form.elements.namedItem('news') as HTMLInputElement).checked;
-    const body = {
-      Name: val('name'), 'E-Mail': val('email'), Telefon: val('tel') || '–',
-      Sparten: sparten.join(', '), Newsletter: news ? 'JA – Einwilligung erteilt' : 'nein',
-      _replyto: val('email'), _subject: 'Gewinnspiel-Teilnahme – Reformbar Eröffnung', _template: 'table', _captcha: 'false', _honey: val('_honey'),
-    };
-    // Zusätzlich direkt ins Google Sheet (läuft parallel, blockiert die Teilnahme nicht)
-    if (cfg.sheet && !val('_honey')) {
-      fetch('/api/gewinnspiel', { method: 'POST', headers: { 'Content-Type': 'application/json' }, keepalive: true,
-        body: JSON.stringify({ name: val('name'), email: val('email'), tel: val('tel'), sparten: sparten.join(', '), news }) }).catch(() => {});
-    }
     try {
-      const r = await fetch(cfg.url, { method: 'POST', headers: { 'Content-Type': 'application/json', Accept: 'application/json' }, body: JSON.stringify(body) });
+      const r = await fetch('/api/gewinnspiel', { method: 'POST', headers: { 'Content-Type': 'application/json' },
+        body: JSON.stringify({ name: val('name'), email: val('email'), tel: val('tel'), sparten: sparten.join(', '), news, hp: val('_honey') }) });
       const j = await r.json().catch(() => ({}));
-      if (!r.ok || j.success === 'false' || j.success === false) throw new Error();
+      if (!r.ok || !['ok', 'dup', 'mail'].includes(j.result)) throw new Error();
       try { localStorage.setItem('rb-gw', '1'); } catch {}
       form.reset();
-      show('Du bist dabei! Wir drücken dir die Daumen – die Gewinner:innen benachrichtigen wir persönlich.', true);
+      show(j.result === 'dup' ? 'Du bist mit dieser E-Mail bereits eingetragen – viel Glück!' : 'Du bist dabei! Wir drücken dir die Daumen – die Gewinner:innen benachrichtigen wir persönlich.', true);
     } catch {
       show('Das hat leider nicht geklappt. Bitte versuch es nochmal oder schreib uns an ' + (document.querySelector('a[href^="mailto:"]')?.textContent || 'studio@reformbar.at') + '.', false);
     }
