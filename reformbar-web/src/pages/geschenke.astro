@@ -200,7 +200,7 @@ const cfg = { url: `https://formsubmit.co/ajax/${site.email}`, wa: site.whatsapp
     btn.disabled = true; btn.textContent = 'Wird gesendet …';
     const body = { Anfrage: text(), Name: val('name'), 'E-Mail': val('email'), _replyto: val('email'), _subject: 'Geschenkbox-Anfrage über reformbar.at', _template: 'box', _captcha: 'false', _honey: val('_honey') };
     try {
-      const r = await fetch(cfg.url, { method: 'POST', headers: { 'Content-Type': 'application/json', Accept: 'application/json' }, body: JSON.stringify(body) });
+      const r = await fetch('/api/anfrage', { method: 'POST', headers: { 'Content-Type': 'application/json' }, body: JSON.stringify(body) });
       const j = await r.json().catch(() => ({}));
       if (!r.ok || j.success === 'false' || j.success === false) throw new Error();
       show('Danke! Deine Geschenk-Anfrage ist bei uns angekommen – wir melden uns bald bei dir.', true);

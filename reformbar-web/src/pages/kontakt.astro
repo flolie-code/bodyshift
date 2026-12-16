@@ -94,7 +94,7 @@ const formEndpoint = `https://formsubmit.co/ajax/${site.email}`;
     data._captcha = 'false';
     btn.disabled = true; btn.textContent = 'Wird gesendet …';
     try {
-      const r = await fetch(cfg.url, { method: 'POST', headers: { 'Content-Type': 'application/json', Accept: 'application/json' }, body: JSON.stringify(data) });
+      const r = await fetch('/api/anfrage', { method: 'POST', headers: { 'Content-Type': 'application/json' }, body: JSON.stringify(data) });
       const j = await r.json().catch(() => ({}));
       if (!r.ok || j.success === 'false' || j.success === false) throw new Error();
       form.reset();
