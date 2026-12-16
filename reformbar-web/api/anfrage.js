@@ -1,6 +1,8 @@
 // Vercel-Funktion: leitet Kontakt- und Geschenk-Anfragen serverseitig an FormSubmit (studio@reformbar.at) weiter.
 // Grund: Der direkte Browser-Aufruf von FormSubmit hängt oft 20+ Sekunden (CORS-Vorabprüfung) und endet als Fehler.
 const MAIL_URL = 'https://formsubmit.co/ajax/studio@reformbar.at';
+// Hauptweg: Google Apps Script (Sheet-Tab "Anfragen" + Mail an studio@reformbar.at), siehe tools/gewinnspiel-sheet.gs
+const SCRIPT_URL = 'https://script.google.com/macros/s/AKfycbyUv9Q3KS-44-liJ8WJ4AjsFDr5c-NXNiQNSON_3hn80SP-xe_jUx9zufcQya0FMsY9/exec';
 
 export default async function handler(req, res) {
   res.setHeader('Cache-Control', 'no-store');
@@ -14,8 +16,15 @@ export default async function handler(req, res) {
   if (!/^\S+@\S+\.\S+$/.test(mail)) return res.status(400).json({ success: false, error: 'mail' });
   if (data._honey) return res.status(200).json({ success: true }); // Spam-Falle
   data._captcha = 'false';
+  try {
+    const g = await fetch(SCRIPT_URL, { method: 'POST', headers: { 'Content-Type': 'text/plain' }, body: JSON.stringify({ type: 'anfrage', fields: data }), redirect: 'follow', signal: AbortSignal.timeout(15000) });
+    const txt = (await g.text()).trim();
+    if (txt === 'ok') return res.status(200).json({ success: true, via: 'google' });
+    console.error('anfrage script', g.status, txt.slice(0, 200));
+  } catch (e) { console.error('anfrage script fetch', e?.name || e); }
+  // Ersatzweg: FormSubmit
   const ctrl = new AbortController();
-  const t = setTimeout(() => ctrl.abort(), 20000);
+  const t = setTimeout(() => ctrl.abort(), 12000);
   try {
     const r = await fetch(MAIL_URL, {
       method: 'POST', signal: ctrl.signal,
